@@ -1,0 +1,253 @@
+Absolutely! I’ll walk you through **Phase 1** like you're brand new to this. Treat this like your personal instructor-led lab manual. Everything is beginner-friendly and explained **step-by-step**.
+
+---
+
+# 🧭 Phase 1: Data Analytics Dashboard
+
+**Skill Goal**: Learn how to analyze and visualize real-world data using Python on a Linux system.
+**Real Use Case**: Imagine you're working for a public health research group that wants to visualize **COVID-19 impact** and **happiness scores** across countries to make policy decisions.
+
+---
+
+## 🔰 Prerequisites
+
+Before we begin:
+
+* You're using **Linux inside VirtualBox** ✅
+* You’re connected to the Internet ✅
+* You’re okay working via terminal & text editor (e.g., Nano or VS Code)
+
+---
+
+## ✅ Step-by-Step Guide
+
+---
+
+## 🔹 Step 1: Set Up Your Environment
+
+### 1.1 Update Your Linux System
+
+Open your terminal and type:
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+### 1.2 Install Python and Pip (Python’s Package Manager)
+
+```bash
+sudo apt install python3 python3-pip
+```
+
+### 1.3 Install Git (for uploading to GitLab later)
+
+```bash
+sudo apt install git
+```
+
+### 1.4 Install Jupyter Notebook & Data Tools
+
+We will use Jupyter Notebook for writing code and Pandas/Matplotlib for analytics:
+
+```bash
+pip3 install jupyter pandas matplotlib seaborn
+```
+
+---
+
+## 🔹 Step 2: Create a Project Folder
+
+```bash
+mkdir ~/phase1_covid_dashboard
+cd ~/phase1_covid_dashboard
+```
+
+---
+
+## 🔹 Step 3: Get the Dataset
+
+### 3.1 Go to:
+
+📊 [https://www.kaggle.com/datasets/unsdsn/world-happiness](https://www.kaggle.com/datasets/unsdsn/world-happiness)
+📊 [https://ourworldindata.org/covid-deaths](https://ourworldindata.org/covid-deaths)
+
+Download the CSV file(s). Then **copy them into your project folder** (use a shared folder or `scp` to move from your main machine into VirtualBox if needed).
+
+Let’s assume:
+
+* `world-happiness.csv`
+* `owid-covid-data.csv`
+
+---
+
+## 🔹 Step 4: Launch Jupyter Notebook
+
+In your terminal:
+
+```bash
+jupyter notebook
+```
+
+A browser will open. Navigate into your folder `phase1_covid_dashboard`, then click **New > Python 3 Notebook**.
+
+---
+
+## 🔹 Step 5: Write Your First Notebook
+
+### 5.1 Load and View Your Dataset
+
+```python
+import pandas as pd
+
+# Load the happiness data
+happiness = pd.read_csv("world-happiness.csv")
+happiness.head()
+```
+
+Repeat for the COVID file.
+
+### 5.2 Explore the Data
+
+```python
+happiness.info()
+happiness.describe()
+```
+
+Look for:
+
+* Missing data
+* Unreadable columns
+
+### 5.3 Clean the Data
+
+```python
+# Drop rows with missing values
+happiness_clean = happiness.dropna()
+
+# Rename columns (optional)
+happiness_clean.rename(columns={'Country name': 'Country'}, inplace=True)
+```
+
+---
+
+## 🔹 Step 6: Visualize the Data
+
+### 6.1 Import Visualization Tools
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+```
+
+### 6.2 Create Simple Charts
+
+#### Bar Chart – Top 10 Happiest Countries
+
+```python
+top_10 = happiness_clean.sort_values(by='Ladder score', ascending=False).head(10)
+sns.barplot(x='Ladder score', y='Country', data=top_10)
+plt.title("Top 10 Happiest Countries")
+plt.show()
+```
+
+#### Correlation Heatmap
+
+```python
+sns.heatmap(happiness_clean.corr(), annot=True, cmap='coolwarm')
+plt.title("Correlation between Happiness Factors")
+plt.show()
+```
+
+---
+
+## 🔹 Step 7: Build the Full Dashboard Notebook
+
+Structure your notebook into clear sections:
+
+1. **Title + Introduction**
+
+   > "This dashboard analyzes global happiness and COVID-19 trends."
+
+2. **Data Loading**
+   Show your code to load both datasets
+
+3. **Data Cleaning**
+   Show code where you drop/rename/match data
+
+4. **Visual Analysis**
+   Include bar charts, line charts, and heatmaps
+
+5. **Conclusion**
+   Write what you discovered (e.g., "Nordic countries scored highest in happiness...")
+
+---
+
+## 🔹 Step 8: Create GitLab Portfolio Repo
+
+### 8.1 Register GitLab Account
+
+Go to: [https://gitlab.com/](https://gitlab.com/)
+
+### 8.2 Initialize Local Git Repo
+
+```bash
+git init
+git add .
+git commit -m "Initial commit - COVID Happiness Dashboard"
+```
+
+### 8.3 Push to GitLab
+
+On GitLab, create a **new project**, copy the repo link.
+
+```bash
+git remote add origin https://gitlab.com/yourusername/phase1-covid-dashboard.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## 📍Checkpoint: End of Phase 1
+
+| Deliverable                                           | Checklist |
+| ----------------------------------------------------- | --------- |
+| ✅ Jupyter Notebook with cleaned & visualized data     | ✅         |
+| ✅ `cleaned_data.csv` file                             | ✅         |
+| ✅ GitLab repo with notebook and README                | ✅         |
+| ✅ You understand: Python, Pandas, Seaborn, Git basics | ✅         |
+
+---
+
+## 🧠 Real-World Case Simulation
+
+> A government data agency wants to know if GDP, trust in government, and social support influence happiness. They also want to see if COVID had an impact.
+> Your dashboard helps decision-makers visualize those patterns with real data.
+
+---
+
+## 🚀 Optional: Stretch Goal
+
+Use **Plotly** for interactive graphs:
+
+```bash
+pip install plotly
+```
+
+Create interactive charts using:
+
+```python
+import plotly.express as px
+fig = px.scatter(happiness, x='GDP per capita', y='Ladder score', color='Country')
+fig.show()
+```
+
+---
+
+Would you like:
+
+* A starter template notebook?
+* A pre-filled GitLab `README.md`?
+* A quiz to test your understanding?
+
+Let me know and I’ll prepare it!
