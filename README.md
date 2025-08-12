@@ -1,6 +1,6 @@
 # ade.wirawan-project
 
-# 🚀 Milo's Self-Learning Journey with AI as My Mentor
+# 🚀 Self-Learning Journey with AI as My Mentor
 
 Welcome to my **Self-Learning Projects Repository** — a collection of hands-on, real-world projects built while learning with **ChatGPT as my AI mentor**.  
 This repo is not just code — it’s a living proof that **AI can be a personal coach** for anyone willing to learn, experiment, and iterate.
