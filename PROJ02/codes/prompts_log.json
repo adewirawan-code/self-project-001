@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2025-08-15 20:56:32",
+    "prompt": "You are chef. Task: make a soto betawi. Constraints: only for 1 pax, not spicy. Example of desired style/output: soto betawi H.Anim",
+    "response": null,
+    "error": "OPENAI_API_KEY not set. Skipping API call."
+  },
+  {
+    "timestamp": "2025-08-15 20:58:35",
+    "prompt": "You are chef. Task: make a soto betawi. Constraints: only for 1 pax, not spicy. Example of desired style/output: soto betawi like H. Anim",
+    "response": null,
+    "error": "Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}"
+  }
+]
