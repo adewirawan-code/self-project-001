@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection MVC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2>Fraud Detection Analysis</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username (optional):</label>
+                    <input type="text" class="form-control" id="username" name="username">
+                </div>
+                
+                <div class="mb-3">
+                    <h5>Risk Factors:</h5>
+                    {% for factor in factors %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" 
+                               name="{{ factor }}" id="{{ factor }}">
+                        <label class="form-check-label" for="{{ factor }}">
+                            {{ factors[factor] }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Output Format:</label>
+                    <select class="form-select" name="output_format">
+                        <option value="html">Web Page</option>
+                        <option value="json">JSON</option>
+                        <option value="csv">CSV Download</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Analyze</button>
+            </form>
+
+            {% if result and request.method == 'POST' and request.form.get('output_format') == 'html' %}
+            <div class="mt-4 p-3 bg-light rounded">
+                <h4>Result: <span class="text-{{ 'danger' if result.status == 'Potential Fraud' else 'success' }}">
+                    {{ result.status }}</span></h4>
+                
+                <div class="mt-3">
+                    <h5>Details:</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <strong>Analysis ID:</strong> {{ result.metadata.analysis_id }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>User:</strong> {{ result.metadata.username }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Timestamp:</strong> {{ result.metadata.timestamp }}
+                        </li>
+                        {% if result.risk_factors %}
+                        <li class="list-group-item">
+                            <strong>Risk Factors:</strong>
+                            <ul>
+                                {% for factor in result.risk_factors %}
+                                <li>{{ factor }}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        {% endif %}
+                        <li class="list-group-item">
+                            <strong>Decision Criteria:</strong> {{ result.metadata.decision_criteria }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
