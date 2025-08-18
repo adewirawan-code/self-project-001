@@ -49,6 +49,7 @@ def index():
     return render_template('index.html', 
                        countries=HIGH_RISK_COUNTRIES)
 
+# Function to generate CSV response
 def generate_csv(data):
     csv_data = StringIO()
     writer = csv.writer(csv_data)
@@ -72,6 +73,7 @@ def generate_csv(data):
     output = csv_data.getvalue()
     csv_data.close()
     
+    # Create a response with CSV data
     return Response(
         output,
         mimetype="text/csv",
@@ -79,5 +81,6 @@ def generate_csv(data):
                 f"attachment; filename=fraud_analysis_{data['metadata']['analysis_id']}.csv"}
     )
 
+# Run the Flask application with debug mode
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host='0.0.0.0', port=5000, debug=True)
