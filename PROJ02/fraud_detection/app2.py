@@ -101,6 +101,7 @@ def generate_csv(data):
         ['Timestamp', data['metadata']['timestamp']]
     ]
     
+    # Add risk country flags
     writer.writerows(rows)
     output = csv_data.getvalue()
     csv_data.close()
@@ -112,5 +113,6 @@ def generate_csv(data):
                 f"attachment; filename=fraud_analysis_{data['metadata']['analysis_id']}.csv"}
     )
 
+# Run the app
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
