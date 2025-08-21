@@ -46,8 +46,8 @@ class User(UserMixin): # <<< Add UserMixin here
 
     # adding new method
     def get_id(self):
-    	"""Required by Flask-Login. Returns the unique identifier for the user (as a string)."""
-    	return str(self._id) if self._id else None
+        """Required by Flask-Login. Returns the unique identifier for the user (as a string)."""
+        return str(self._id) if self._id else None
 
     # ---------------- CLASS METHODS (to query the collection) ----------------
     @classmethod
