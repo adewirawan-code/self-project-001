@@ -31,7 +31,7 @@ def index():
         'session_name': current_user.username # This corresponds to $strUserName
     }
     # 3. Load the view, passing the data
-    return render_template('main/corporate.html', **data)
+    return render_template('main/corporate.html', title='Dashboard')
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
