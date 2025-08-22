@@ -2,6 +2,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from config import Config
+from app.views.admin import admin_bp 
 
 # Create extensions instances
 db = SQLAlchemy()
@@ -25,5 +26,10 @@ def create_app(config_class=Config):
     # Register blueprints
     from app.views import bp as views_bp
     app.register_blueprint(views_bp)
+
+    # Register blueprints
+    from app.views import bp as views_bp
+    app.register_blueprint(views_bp)
+    app.register_blueprint(admin_bp)  # Add this line
 
     return app

@@ -4,7 +4,7 @@ Test script to check if models can be imported
 """
 
 try:
-    from app.models.user import User
+    from PROJ03.code321.flask_app.app.models.user_2 import User
     print("✓ User model imported successfully")
 except ImportError as e:
     print(f"✗ Error importing User: {e}")
