@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app.models import User
 from werkzeug.urls import url_parse
+from app.models import Menu  # Add this import
 
 # Create a Blueprint named 'views'
 bp = Blueprint('views', __name__)
@@ -10,8 +11,22 @@ bp = Blueprint('views', __name__)
 @bp.route('/index')
 @login_required # This decorator ensures only logged-in users can access this page
 def index():
-    # This will be our main dashboard later. For now, just a placeholder.
-    return f'<h1>Welcome, {current_user.username}!</h1><p>This is the main page.</p>'
+    """The main dashboard page after login."""
+    # This mimics the basicLoads() logic from csysadmin.php
+    # 1. Get the main navigation menu for the current user
+    # TODO: We need to get the user's role_id to properly filter menus.
+    # For now, we'll just pass a placeholder role_id (e.g., 1 for admin).
+    # This is a temporary simplification until we build the Role model.
+    main_menus = Menu.get_main_menus_for_user(role_id=1)
+
+    # 2. Prepare the data to pass to the template, just like in PHP
+    data = {
+        'title': 'Main Page',
+        'menu': main_menus,  # This corresponds to $data['menu'] in PHP
+        'session_name': current_user.username # This corresponds to $strUserName
+    }
+    # 3. Load the view, passing the data
+    return render_template('main/corporate.html', **data)
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():

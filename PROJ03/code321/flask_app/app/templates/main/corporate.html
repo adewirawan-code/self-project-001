@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Corporate by TemplateFusion</h1>
+    <p>Welcome, {{ session_name }}!</p>
+
+    <div id="navcont">
+        <ul id="nav">
+            <li><a href="#">Home</a></li>
+            <!-- This replaces the PHP foreach loop -->
+            {% for item in menu %}
+            <li><a href="{{ url_for('views.index') }}{{ item.controller }}">{{ item.name }}</a></li>
+            {% endfor %}
+            <li><a href="{{ url_for('views.logout') }}">Logout</a></li>
+        </ul>
+    </div>    
+
+    <div id="content_main">
+        <h2>This is the Main Dashboard</h2>
+        <p>This will eventually contain the actual content from the original PHP app.</p>
+        <p>The navigation menu above is dynamically generated from the database.</p>
+    </div>
+
+</body>
+</html>

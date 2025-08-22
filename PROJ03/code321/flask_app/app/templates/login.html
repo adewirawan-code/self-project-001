@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>Sign In</h1>
+
+    <!-- Flash message display -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+        {% for message in messages %}
+          <li><strong>{{ message }}</strong></li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('views.login') }}">
+        <p>
+            <label for="username">User Name:</label><br>
+            <input type="text" id="username" name="txtUserName" required>
+        </p>
+        <p>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="txtPassword" required>
+        </p>
+        <p><input type="submit" value="Sign In"></p>
+    </form>
+    <p>New User? <a href="#">Register</a> (Not implemented yet)</p>
+</body>
+</html>
