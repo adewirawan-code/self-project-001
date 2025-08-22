@@ -46,6 +46,7 @@ def login():
     # If it's a GET request, just show the login form
     return render_template('login.html', title='Sign In')
 
+# Logout route
 @bp.route('/logout')
 def logout():
     logout_user()
