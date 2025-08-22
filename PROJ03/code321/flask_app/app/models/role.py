@@ -1,4 +1,4 @@
-from app import db
+from app.extensions import db  # Changed import
 
 class Role(db.Model):
     __tablename__ = 'roles'

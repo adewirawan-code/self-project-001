@@ -1,7 +1,9 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import current_user, login_user, logout_user, login_required
-from app.models import User
-from app.models import Menu  # Add this import
+from app.extensions import db  # Changed import
+from app.models import User, MenuItem
+from werkzeug.urls import url_parse
+
 # Replace the import line with this conditional import
 try:
     from werkzeug.urls import url_parse
