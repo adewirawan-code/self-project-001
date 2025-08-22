@@ -1,8 +1,13 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app.models import User
-from werkzeug.urls import url_parse
 from app.models import Menu  # Add this import
+# Replace the import line with this conditional import
+try:
+    from werkzeug.urls import url_parse
+except ImportError:
+    # For newer versions of Werkzeug (>=2.0.0)
+    from urllib.parse import urlparse as url_parse
 
 # Create a Blueprint named 'views'
 bp = Blueprint('views', __name__)
