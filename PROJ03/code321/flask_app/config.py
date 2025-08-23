@@ -15,5 +15,5 @@ class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-key-for-code321'
     # SQLAlchemy configuration for MySQL
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'mysql+mysqlconnector://ucode:password@localhost/code321'
+        'mysql+pymysql://ucode:password@localhost/code321'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
