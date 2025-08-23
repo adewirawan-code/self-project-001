@@ -23,6 +23,11 @@ class User(UserMixin, db.Model):
 
     def get_id(self):
         return self.userid
+    
+    def update_last_login(self):
+        """Update the last login timestamp for the user."""
+        from datetime import datetime
+        self.last_login = datetime.utcnow()
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)

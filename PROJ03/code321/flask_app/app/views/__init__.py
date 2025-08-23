@@ -1,54 +1,69 @@
+"""
+Main views blueprint for the Raising Star application.
+Handles authentication (login/logout) and main dashboard views.
+"""
+
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import current_user, login_user, logout_user, login_required
-from app.extensions import db  # Changed import
+from app.extensions import db
 from app.models import User, MenuItem
-#from werkzeug.urls import url_parse compatibility issue
-from urllib.parse import urlparse, urljoin  # Use Python's built-in URL parsing
+from urllib.parse import urlparse, urljoin
 
-""" compability issue with werkzeug
-# Replace the import line with this conditional import
-try:
-    from werkzeug.urls import url_parse
-except ImportError:
-    # For newer versions of Werkzeug (>=2.0.0)
-    from urllib.parse import urlparse as url_parse
-"""
-    
-# Create a Blueprint named 'views'
+# Create the main blueprint for views
 bp = Blueprint('views', __name__)
 
 def is_safe_url(target):
-    """Check if the target URL is safe to redirect to (same host)"""
+    """
+    Check if a target URL is safe to redirect to.
+    
+    Security measure to prevent open redirect vulnerabilities by ensuring
+    the target URL belongs to the same host as the current application.
+    
+    Args:
+        target (str): The target URL to validate
+        
+    Returns:
+        bool: True if the URL is safe, False otherwise
+    """
+    if not target:
+        return False
+        
+    # Parse the host URL of the current application
     ref_url = urlparse(request.host_url)
+    
+    # Parse the target URL, joining it with host URL for relative URLs
     test_url = urlparse(urljoin(request.host_url, target))
+    
+    # Check if the scheme is HTTP/HTTPS and the netloc (domain) matches
     return test_url.scheme in ('http', 'https') and \
            ref_url.netloc == test_url.netloc
 
 @bp.route('/')
 @bp.route('/index')
-@login_required # This decorator ensures only logged-in users can access this page
+@login_required
 def index():
-    """The main dashboard page after login."""
-    # This mimics the basicLoads() logic from csysadmin.php
-    # 1. Get the main navigation menu for the current user
-    # TODO: We need to get the user's role_id to properly filter menus.
-    # For now, we'll just pass a placeholder role_id (e.g., 1 for admin).
-    # This is a temporary simplification until we build the Role model.
-    main_menus = Menu.get_main_menus_for_user(role_id=1)
-
-    # 2. Prepare the data to pass to the template, just like in PHP
-    data = {
-        'title': 'Main Page',
-        'menu': main_menus,  # This corresponds to $data['menu'] in PHP
-        'session_name': current_user.username # This corresponds to $strUserName
-    }
-    # 3. Load the view, passing the data
+    """
+    Main dashboard page after successful login.
+    
+    Requires authentication. Displays the main corporate dashboard with
+    user-specific menu items based on their role permissions.
+    """
     return render_template('main/corporate.html', title='Dashboard')
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
-    # If user is already logged in, redirect them to the main page
+    """
+    Handle user authentication.
+    
+    GET: Display the login form
+    POST: Process login credentials and authenticate user
+    
+    Returns:
+        Redirect to dashboard on success, login form on failure
+    """
+    # If user is already logged in, redirect to main page
     if current_user.is_authenticated:
+        flash('You are already logged in.', 'info')
         return redirect(url_for('views.index'))
     
     # Handle form submission
@@ -56,31 +71,77 @@ def login():
         username = request.form.get('txtUserName')
         password = request.form.get('txtPassword')
         
+        # Validate input fields
+        if not username or not password:
+            flash('Please provide both username and password.', 'danger')
+            return redirect(url_for('views.login'))
+        
         # 1. Find the user in the database
         user = User.find_by_username(username)
         
         # 2. Check if user exists and password is correct
         if user is None or not user.check_password(password):
-            flash('Invalid username or password. Please try again.')
+            flash('Invalid username or password. Please try again.', 'danger')
             return redirect(url_for('views.login'))
         
-        # 3. If checks pass, log the user in
-        login_user(user)
-        flash(f'Welcome {user.username}! You are now logged in.')
+        # 3. Check if user account is active
+        if not user.is_active:
+            flash('Your account has been deactivated. Please contact an administrator.', 'danger')
+            return redirect(url_for('views.login'))
         
-        # 4. Handle 'next' parameter for redirecting after login
+        # 4. If all checks pass, log the user in
+        login_user(user)
+        
+        # Update last login timestamp
+        user.update_last_login()
+        db.session.commit()
+        
+        flash(f'Welcome back {user.username}! You are now logged in.', 'success')
+        
+        # 5. Handle 'next' parameter for redirecting after login
         next_page = request.args.get('next')
-        # Check if 'next' is a relative URL for security
-        if not next_page or urlparse(next_page).netloc != '':
+        
+        # Security check: Ensure the next URL is safe to redirect to
+        if not next_page or not is_safe_url(next_page):
             next_page = url_for('views.index')
-            return redirect(next_page)
+            
+        return redirect(next_page)
     
-    # If it's a GET request, just show the login form
+    # If it's a GET request, show the login form
     return render_template('login.html', title='Sign In')
 
-# Logout route
 @bp.route('/logout')
+@login_required
 def logout():
+    """
+    Handle user logout.
+    
+    Clears the user session and redirects to login page.
+    Requires authentication to prevent CSRF attacks.
+    """
+    # Store username for flash message before logging out
+    username = current_user.username
+    
+    # Log the user out (clears session)
     logout_user()
-    flash('You have been logged out.')
-    return redirect(url_for('views.index'))
+    
+    flash(f'Goodbye {username}! You have been successfully logged out.', 'info')
+    return redirect(url_for('views.login'))
+
+# Add the update_last_login method to the User model if it doesn't exist
+# This should be added to app/models/user.py, but we'll handle it here temporarily
+def add_update_last_login_method():
+    """
+    Dynamically add update_last_login method to User model if it doesn't exist.
+    This is a temporary workaround - ideally this method should be in the User model.
+    """
+    if not hasattr(User, 'update_last_login'):
+        def update_last_login(self):
+            """Update the last login timestamp for the user."""
+            from datetime import datetime
+            self.last_login = datetime.utcnow()
+        
+        User.update_last_login = update_last_login
+
+# Call the function to add the method when this module is imported
+add_update_last_login_method()

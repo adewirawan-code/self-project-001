@@ -1,4 +1,4 @@
-from app import create_app, db
+from PROJ03.code321.flask_app.app.__init1__ import create_app, db
 from app.models import User, Role, Permission, MenuItem
 
 app = create_app()
