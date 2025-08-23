@@ -52,24 +52,18 @@ def index():
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
-    """
-    Handle user authentication.
-    
-    GET: Display the login form
-    POST: Process login credentials and authenticate user
-    
-    Returns:
-        Redirect to dashboard on success, login form on failure
-    """
+    """Handle user authentication."""
     # If user is already logged in, redirect to main page
     if current_user.is_authenticated:
-        flash('You are already logged in.', 'info')
+        print("✅ User already authenticated, redirecting to index")
         return redirect(url_for('views.index'))
     
     # Handle form submission
     if request.method == 'POST':
         username = request.form.get('txtUserName')
         password = request.form.get('txtPassword')
+        
+        print(f"🔐 Login attempt: username={username}, password={password}")
         
         # Validate input fields
         if not username or not password:
@@ -78,33 +72,50 @@ def login():
         
         # 1. Find the user in the database
         user = User.find_by_username(username)
+        print(f"📋 User found: {user}")
         
         # 2. Check if user exists and password is correct
-        if user is None or not user.check_password(password):
+        if user is None:
+            print("❌ User not found")
+            flash('Invalid username or password. Please try again.', 'danger')
+            return redirect(url_for('views.login'))
+        
+        print(f"🔑 Checking password for user: {user.username}")
+        password_valid = user.check_password(password)
+        print(f"✅ Password valid: {password_valid}")
+        
+        if not password_valid:
+            print("❌ Invalid password")
             flash('Invalid username or password. Please try again.', 'danger')
             return redirect(url_for('views.login'))
         
         # 3. Check if user account is active
         if not user.is_active:
+            print("❌ User account inactive")
             flash('Your account has been deactivated. Please contact an administrator.', 'danger')
             return redirect(url_for('views.login'))
         
         # 4. If all checks pass, log the user in
+        print("✅ All checks passed, logging in user")
         login_user(user)
         
         # Update last login timestamp
-        user.update_last_login()
+        if hasattr(user, 'update_last_login'):
+            user.update_last_login()
         db.session.commit()
         
         flash(f'Welcome back {user.username}! You are now logged in.', 'success')
         
         # 5. Handle 'next' parameter for redirecting after login
         next_page = request.args.get('next')
+        print(f"➡️ Next page: {next_page}")
         
         # Security check: Ensure the next URL is safe to redirect to
         if not next_page or not is_safe_url(next_page):
             next_page = url_for('views.index')
-            
+            print(f"🔒 Using safe redirect to: {next_page}")
+        
+        print(f"🎯 Final redirect to: {next_page}")
         return redirect(next_page)
     
     # If it's a GET request, show the login form

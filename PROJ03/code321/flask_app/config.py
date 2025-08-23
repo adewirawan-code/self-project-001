@@ -9,17 +9,14 @@ class Config:
     
     # Database configuration
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'mysql+mysqlconnector://ucode:Password.1@localhost/code321'
-    
+        'mysql+pymysql://ucode:Password.1@localhost/code321'
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # Engine options for newer mysql-connector versions
     SQLALCHEMY_ENGINE_OPTIONS = {
         'pool_recycle': 300,
         'pool_pre_ping': True,
-        'connect_args': {
-            'auth_plugin': 'caching_sha2_password'
-        }
     }
 
 # Fallback to SQLite if MySQL is not available
