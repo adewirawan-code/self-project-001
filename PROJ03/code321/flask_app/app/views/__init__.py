@@ -2,17 +2,27 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app.extensions import db  # Changed import
 from app.models import User, MenuItem
-from werkzeug.urls import url_parse
+#from werkzeug.urls import url_parse compatibility issue
+from urllib.parse import urlparse, urljoin  # Use Python's built-in URL parsing
 
+""" compability issue with werkzeug
 # Replace the import line with this conditional import
 try:
     from werkzeug.urls import url_parse
 except ImportError:
     # For newer versions of Werkzeug (>=2.0.0)
     from urllib.parse import urlparse as url_parse
-
+"""
+    
 # Create a Blueprint named 'views'
 bp = Blueprint('views', __name__)
+
+def is_safe_url(target):
+    """Check if the target URL is safe to redirect to (same host)"""
+    ref_url = urlparse(request.host_url)
+    test_url = urlparse(urljoin(request.host_url, target))
+    return test_url.scheme in ('http', 'https') and \
+           ref_url.netloc == test_url.netloc
 
 @bp.route('/')
 @bp.route('/index')
@@ -61,9 +71,9 @@ def login():
         # 4. Handle 'next' parameter for redirecting after login
         next_page = request.args.get('next')
         # Check if 'next' is a relative URL for security
-        if not next_page or url_parse(next_page).netloc != '':
+        if not next_page or urlparse(next_page).netloc != '':
             next_page = url_for('views.index')
-        return redirect(next_page)
+            return redirect(next_page)
     
     # If it's a GET request, just show the login form
     return render_template('login.html', title='Sign In')
