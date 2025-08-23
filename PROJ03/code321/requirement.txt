@@ -1,7 +1,8 @@
 Flask==2.3.3
 Werkzeug==2.3.7
-Flask-SQLAlchemy==3.0.5
 Flask-Login==0.6.2
+Flask-SQLAlchemy==3.0.5
+PyMySQL==1.1.0  # Replace mysql-connector-python with this
 python-dotenv==1.0.0
 bcrypt==4.0.1
-mysql-connector-python==8.1.0
+app==0.0.1
