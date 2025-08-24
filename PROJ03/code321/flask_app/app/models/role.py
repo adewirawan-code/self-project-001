@@ -46,7 +46,7 @@ class MenuItem(db.Model):
     permission_required = db.Column(db.String(100))
     
     # Self-referential relationship for parent-child menu items
-    children = db.relationship('MenuItem', backref=db.backref('parent', remote_side=[menu_id]))
+    children = db.relationship('MenuItem', backref=db.backref('parent', remote_side=[menu_id]), lazy='dynamic')
     
     def __repr__(self):
         return f'<MenuItem {self.menu_name}>'

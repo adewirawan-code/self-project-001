@@ -22,7 +22,7 @@ DB_NAME="$3"
 
 # --- Configuration ---
 # Define the backup file location and name. A timestamp ensures unique filenames.
-BACKUP_DIR="/var/backups/mysql"
+BACKUP_DIR="/home/user/Documents/ade.wirawan-project"
 BACKUP_FILE="${DB_NAME}_$(date +%Y-%m-%d_%H-%M-%S).sql"
 
 # Create the backup directory if it doesn't exist
