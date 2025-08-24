@@ -83,8 +83,7 @@ def create_default_roles():
 def create_default_users(roles_dict):
     """Create default users with consistent password hashing."""
     from app.models import User
-    from app.extensions import db
-
+    
     default_users = [
         ('superadmin', 'superadmin123', 'superadmin@raisingstar.com', 'Super', 'Admin', 'Super Administrator'),
         ('admin', 'admin123', 'admin@raisingstar.com', 'System', 'Administrator', 'Super Administrator'),
