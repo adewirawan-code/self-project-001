@@ -66,7 +66,7 @@ DEBUG=False
     # 4. Initialize database
     print("🔧 Initializing database...")
     try:
-        subprocess.run([sys.executable, "scripts/initialize_database.py"], check=True)
+        subprocess.run([sys.executable, "scripts/init_db.py"], check=True)
         print("✅ Database initialized successfully!")
     except subprocess.CalledProcessError:
         print("❌ Database initialization failed")
