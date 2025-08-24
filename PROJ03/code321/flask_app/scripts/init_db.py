@@ -57,7 +57,8 @@ def initialize_database(force=False):
 def create_default_roles():
     """Create default roles consistently across environments."""
     from app.models import Role
-    
+    from app.extensions import db
+
     default_roles = [
         ('Super Administrator', 'Has full access to all system features', False),
         ('Administrator', 'Can manage users and content', False),
@@ -82,7 +83,8 @@ def create_default_roles():
 def create_default_users(roles_dict):
     """Create default users with consistent password hashing."""
     from app.models import User
-    
+    from app.extensions import db
+
     default_users = [
         ('superadmin', 'superadmin123', 'superadmin@raisingstar.com', 'Super', 'Admin', 'Super Administrator'),
         ('admin', 'admin123', 'admin@raisingstar.com', 'System', 'Administrator', 'Super Administrator'),
@@ -118,7 +120,8 @@ def create_default_users(roles_dict):
 def create_menu_items():
     """Create consistent menu items across environments."""
     from app.models import MenuItem
-    
+    from app.extensions import db
+
     menu_data = [
         # Format: (menu_id, menu_name, menu_url, menu_icon, parent_id, display_order, permission_required)
         (1, 'Dashboard', '/', 'fas fa-home', 0, 1, None),
