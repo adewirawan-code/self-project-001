@@ -1,0 +1,2 @@
+Gap mysql on using encryption, this need to be standarize between MT and LR server. 
+
