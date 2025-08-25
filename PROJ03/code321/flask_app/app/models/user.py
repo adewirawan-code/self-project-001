@@ -2,6 +2,7 @@ from app.extensions import db  # Changed import
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 import hashlib
+import os
 from datetime import datetime
 
 class User(UserMixin, db.Model):
@@ -29,16 +30,56 @@ class User(UserMixin, db.Model):
         from datetime import datetime
         self.last_login = datetime.utcnow()
 
-    def set_password(self, password):
-        self.password_hash = generate_password_hash(password)
+    # Password Setting with Consistent Hashing 25/08/2025
+    def set_password(self, password, force_bcrypt=True): 
+        """
+        Set password with consistent hashing method across all environments.
+        
+        Args:
+            password (str): The plain text password
+            force_bcrypt (bool): If True, always use bcrypt (recommended for new systems)
+        """
+        if force_bcrypt:
+            # Always use bcrypt for new systems
+            self.password_hash = generate_password_hash(password)
+        else:
+            # For migration compatibility, use SHA1 if specified
+            self.password_hash = hashlib.sha1(password.encode()).hexdigest()
 
+    # Password Verification with Automatic Migration 25/08/2025
     def check_password(self, password):
+        """
+        Check password against stored hash with automatic migration.
+        
+        Supports both bcrypt and SHA1 hashes, automatically upgrades SHA1 to bcrypt.
+        """
+        if not self.password_hash:
+            return False
+        
+        # Check if it's a bcrypt hash (starts with $2b$)
         if self.password_hash.startswith('$2b$'):
             return check_password_hash(self.password_hash, password)
         else:
+            # Handle SHA1 hashes (legacy support)
+            import hashlib
             sha1_hash = hashlib.sha1(password.encode()).hexdigest()
-            return self.password_hash == sha1_hash
+            
+            if self.password_hash == sha1_hash:
+                # Auto-upgrade to bcrypt for security
+                self._upgrade_password_hash(password)
+                return True
+            
+            return False
 
+    # Internal method to upgrade password hash 25/08/2025
+    def _upgrade_password_hash(self, password):
+        """Upgrade SHA1 hash to bcrypt and save to database."""
+        from app.extensions import db
+        self.password_hash = generate_password_hash(password)
+        db.session.commit()
+        print(f"✅ Upgraded password hash for user: {self.username}")
+
+    # Permission and Menu Handling
     def has_permission(self, permission_name):
         """Check if user has a specific permission"""
         from app.models.role import RolePermission, Permission
@@ -70,12 +111,20 @@ class User(UserMixin, db.Model):
                 accessible_menus.append(menu_dict)
         
         return accessible_menus
+    
+    # Password Setting with Consistent Hashing 25/08/2025
+    def _upgrade_password_hash(self, password):
+        """Upgrade SHA1 hash to bcrypt and save to database."""
+        from app.extensions import db
+        self.password_hash = generate_password_hash(password)
+        db.session.commit()
+        print(f"✅ Upgraded password hash for user: {self.username}")
 
-    @classmethod
+    @classmethod # Query Methods
     def find_by_username(cls, username):
         return cls.query.filter_by(username=username, is_active=True).first()
 
-    @classmethod
+    @classmethod # Query Methods
     def find_by_id(cls, user_id):
         return cls.query.get(user_id)
 
