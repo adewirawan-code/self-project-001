@@ -41,10 +41,10 @@ def setup_environment():
     mysql_commands = [
         "sudo mysql -e \"ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'rootpassword';\"",
         "sudo mysql -e \"FLUSH PRIVILEGES;\"",
-        "sudo mysql -u root -prootpassword -e \"CREATE DATABASE IF NOT EXISTS code321;\"",
-        "sudo mysql -u root -prootpassword -e \"CREATE USER IF NOT EXISTS 'ucode'@'localhost' IDENTIFIED BY 'Password.1';\"",
-        "sudo mysql -u root -prootpassword -e \"GRANT ALL PRIVILEGES ON code321.* TO 'ucode'@'localhost';\"",
-        "sudo mysql -u root -prootpassword -e \"FLUSH PRIVILEGES;\""
+        "sudo mysql -u root -p rootpassword -e \"CREATE DATABASE IF NOT EXISTS code321;\"",
+        "sudo mysql -u root -p rootpassword -e \"CREATE USER IF NOT EXISTS 'ucode'@'localhost' IDENTIFIED BY 'Password.1';\"",
+        "sudo mysql -u root -p rootpassword -e \"GRANT ALL PRIVILEGES ON code321.* TO 'ucode'@'localhost';\"",
+        "sudo mysql -u root -p rootpassword -e \"FLUSH PRIVILEGES;\""
     ]
     
     for command in mysql_commands:
