@@ -46,23 +46,23 @@ class User(UserMixin, db.Model):
             # For migration compatibility, use SHA1 if specified
             self.password_hash = hashlib.sha1(password.encode()).hexdigest()
 
-    # Password Verification with Automatic Migration 25/08/2025
+    # Password Verification with Automatic Migration 25/08/2025      
     def check_password(self, password):
         """
-        Check password against stored hash without auto-upgrade.
-        Supports both bcrypt and SHA1 hashes.
+        Check password against stored hash.
+        Only allow bcrypt hashes for login.
+        If SHA1 hash is detected, deny login and prompt for password reset/upgrade.
         """
         if not self.password_hash:
             return False
-        
-        # Check if it's a bcrypt hash (starts with $2b$)
-        if self.password_hash.startswith('$2b$'):
+
+        # Check for bcrypt hash (Werkzeug uses $2b$, $2a$, or $2y$)
+        if self.password_hash.startswith(('$2b$', '$2a$', '$2y$')):
             return check_password_hash(self.password_hash, password)
         else:
-            # Handle SHA1 hashes (for users created via MySQL)
-            import hashlib
-            sha1_hash = hashlib.sha1(password.encode()).hexdigest()
-            return self.password_hash == sha1_hash
+            # SHA1 detected: deny login for security
+            # Optionally, trigger password upgrade flow here
+            return False
 
     def upgrade_password_hash(self, password):
         """
