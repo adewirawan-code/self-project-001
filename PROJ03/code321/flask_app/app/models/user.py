@@ -63,21 +63,26 @@ class User(UserMixin, db.Model):
             # Handle SHA1 hashes (legacy support)
             import hashlib
             sha1_hash = hashlib.sha1(password.encode()).hexdigest()
-            
+            """ Hybrid approach to check SHA1 and upgrade to bcrypt
             if self.password_hash == sha1_hash:
                 # Auto-upgrade to bcrypt for security
                 self._upgrade_password_hash(password)
                 return True
             
             return False
-
+            """
     # Internal method to upgrade password hash 25/08/2025
     def _upgrade_password_hash(self, password):
-        """Upgrade SHA1 hash to bcrypt and save to database."""
+        """Upgrade SHA1 hash to bcrypt. 
+        Call this method when you want to upgrade a user's password.
+        """
         from app.extensions import db
-        self.password_hash = generate_password_hash(password)
-        db.session.commit()
-        print(f"✅ Upgraded password hash for user: {self.username}")
+        if self.password_hash and not self.password_hash.startswith('$2b$'):
+            from app.extensions import db
+            self.set_password(password)  # This uses bcrypt
+            db.session.commit()
+            return True
+        return False
 
     # Permission and Menu Handling
     def has_permission(self, permission_name):
@@ -111,14 +116,6 @@ class User(UserMixin, db.Model):
                 accessible_menus.append(menu_dict)
         
         return accessible_menus
-    
-    # Password Setting with Consistent Hashing 25/08/2025
-    def _upgrade_password_hash(self, password):
-        """Upgrade SHA1 hash to bcrypt and save to database."""
-        from app.extensions import db
-        self.password_hash = generate_password_hash(password)
-        db.session.commit()
-        print(f"✅ Upgraded password hash for user: {self.username}")
 
     @classmethod # Query Methods
     def find_by_username(cls, username):
