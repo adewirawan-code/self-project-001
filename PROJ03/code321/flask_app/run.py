@@ -4,6 +4,7 @@ Main entry point for the Raising Star Flask application.
 
 from app import create_app
 import logging
+from logging_config import AuditLogger
 
 # Create the application instance
 app = create_app()
@@ -12,6 +13,14 @@ logging.basicConfig(
     filename='user_auth.log',   # Log file name (relative to your working directory)
     level=logging.DEBUG,        # Minimum log level
     format='%(asctime)s %(levelname)s %(name)s: %(message)s'
+)
+
+# Example: Enable logging, set to DEBUG, store in 'logs', max 10 MB per file
+audit_logger = AuditLogger(
+    enabled=True,
+    log_level='DEBUG',
+    log_folder='logs',
+    max_mb=10
 )
 
 if __name__ == '__main__':

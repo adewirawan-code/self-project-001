@@ -23,3 +23,50 @@
 2025-08-25 17:07:43,727 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/models/user.py', reloading
 2025-08-25 17:07:45,111 WARNING werkzeug:  * Debugger is active!
 2025-08-25 17:07:45,114 INFO werkzeug:  * Debugger PIN: 819-069-654
+2025-08-25 17:09:48,381 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-08-25 17:09:48,385 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-08-25 17:09:48,386 INFO werkzeug:  * Restarting with stat
+2025-08-25 17:09:48,849 WARNING werkzeug:  * Debugger is active!
+2025-08-25 17:09:48,852 INFO werkzeug:  * Debugger PIN: 819-069-654
+2025-08-25 17:10:17,654 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:17] "GET /login HTTP/1.1" 200 -
+2025-08-25 17:10:17,705 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:17] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:10:17,707 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:17] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:10:21,937 DEBUG user.auth: check_password called for username: ade
+2025-08-25 17:10:21,938 DEBUG user.auth: Plain password: ade123
+2025-08-25 17:10:21,938 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-08-25 17:10:22,226 DEBUG user.auth: check_password_hash result: True
+2025-08-25 17:10:22,259 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-25 17:10:22,352 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "GET /index HTTP/1.1" 200 -
+2025-08-25 17:10:22,433 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:10:22,440 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-25 17:10:22,441 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-08-25 17:10:22,467 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:10:22] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:11:26,270 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:26] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-08-25 17:11:26,277 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:26] "GET /login HTTP/1.1" 200 -
+2025-08-25 17:11:26,329 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:11:26,331 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:26] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:11:31,488 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:31] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-25 17:11:31,498 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:31] "GET /login HTTP/1.1" 200 -
+2025-08-25 17:11:31,548 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:31] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:11:31,549 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:31] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:11:37,043 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:37] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-25 17:11:37,051 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:37] "GET /login HTTP/1.1" 200 -
+2025-08-25 17:11:37,083 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:37] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:11:37,096 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:37] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:11:45,661 DEBUG user.auth: check_password called for username: admin
+2025-08-25 17:11:45,661 DEBUG user.auth: Plain password: admin123
+2025-08-25 17:11:45,662 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$oOXqjnWLM1Q6Cjts$dc1ad52ec879ad4d96aa8de131eb41bd20408c0a90e43479d33056d4b2344d92
+2025-08-25 17:11:45,928 DEBUG user.auth: check_password_hash result: True
+2025-08-25 17:11:45,950 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:45] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-25 17:11:46,004 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:46] "GET /index HTTP/1.1" 200 -
+2025-08-25 17:11:46,051 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:46] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-25 17:11:46,053 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:46] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-25 17:11:46,068 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:46] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-25 17:11:46,071 INFO werkzeug: 192.168.0.100 - - [25/Aug/2025 17:11:46] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-08-25 17:19:21,897 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/run.py', reloading
+2025-08-25 17:19:22,179 INFO werkzeug:  * Restarting with stat
+2025-08-25 17:19:22,993 WARNING werkzeug:  * Debugger is active!
+2025-08-25 17:19:22,998 INFO werkzeug:  * Debugger PIN: 819-069-654
