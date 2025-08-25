@@ -1,0 +1,5 @@
+2025-08-25 16:53:47,933 WARNING werkzeug:  * Debugger is active!
+2025-08-25 16:53:47,941 INFO werkzeug:  * Debugger PIN: 819-069-654
+2025-08-25 16:54:08,031 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/run.py', reloading
+2025-08-25 16:54:09,029 WARNING werkzeug:  * Debugger is active!
+2025-08-25 16:54:09,029 INFO werkzeug:  * Debugger PIN: 819-069-654
