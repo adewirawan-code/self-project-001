@@ -36,14 +36,10 @@ class User(UserMixin, db.Model):
     def set_password(self, password, force_bcrypt=True): 
         """
         Set password with consistent hashing method across all environments.
-        
-        Args:
-            password (str): The plain text password
-            force_bcrypt (bool): If True, always use bcrypt (recommended for new systems)
         """
         if force_bcrypt:
             # Always use bcrypt for new systems
-            self.password_hash = generate_password_hash(password)
+            self.password_hash = generate_password_hash(password, method='bcrypt')
         else:
             # For migration compatibility, use SHA1 if specified
             self.password_hash = hashlib.sha1(password.encode()).hexdigest()
@@ -52,12 +48,11 @@ class User(UserMixin, db.Model):
     def check_password(self, password):
         """
         Check password against stored hash.
-        Only allow bcrypt hashes for login.
-        If SHA1 hash is detected, deny login and prompt for password reset/upgrade.
+        Allow Werkzeug's supported hashes (pbkdf2, bcrypt).
+        Deny SHA1 hashes for security.
         """
         logger = logging.getLogger("user.auth")
         logger.setLevel(logging.DEBUG)
-        # You may want to configure handlers elsewhere in your app
 
         logger.debug(f"check_password called for username: {self.username}")
         logger.debug(f"Plain password: {password}")
@@ -67,13 +62,12 @@ class User(UserMixin, db.Model):
             logger.debug("No password_hash set.")
             return False
 
-        # Check for bcrypt hash (Werkzeug uses $2b$, $2a$, or $2y$)
-        if self.password_hash.startswith(('$2b$', '$2a$', '$2y$')):
+        if self.password_hash.startswith(('pbkdf2:', '$2b$', '$2a$', '$2y$')):
             result = check_password_hash(self.password_hash, password)
             logger.debug(f"check_password_hash result: {result}")
             return result
         else:
-            logger.debug("Hash is not bcrypt. Login denied for security.")
+            logger.debug("Hash is not pbkdf2 or bcrypt. Login denied for security.")
             return False
 
     def upgrade_password_hash(self, password):
