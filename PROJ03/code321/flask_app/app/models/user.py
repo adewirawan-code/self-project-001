@@ -3,6 +3,8 @@ from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 import hashlib
 import os
+import logging
+
 from datetime import datetime
 
 class User(UserMixin, db.Model):
@@ -53,15 +55,25 @@ class User(UserMixin, db.Model):
         Only allow bcrypt hashes for login.
         If SHA1 hash is detected, deny login and prompt for password reset/upgrade.
         """
+        logger = logging.getLogger("user.auth")
+        logger.setLevel(logging.DEBUG)
+        # You may want to configure handlers elsewhere in your app
+
+        logger.debug(f"check_password called for username: {self.username}")
+        logger.debug(f"Plain password: {password}")
+        logger.debug(f"Stored password_hash: {self.password_hash}")
+
         if not self.password_hash:
+            logger.debug("No password_hash set.")
             return False
 
         # Check for bcrypt hash (Werkzeug uses $2b$, $2a$, or $2y$)
         if self.password_hash.startswith(('$2b$', '$2a$', '$2y$')):
-            return check_password_hash(self.password_hash, password)
+            result = check_password_hash(self.password_hash, password)
+            logger.debug(f"check_password_hash result: {result}")
+            return result
         else:
-            # SHA1 detected: deny login for security
-            # Optionally, trigger password upgrade flow here
+            logger.debug("Hash is not bcrypt. Login denied for security.")
             return False
 
     def upgrade_password_hash(self, password):
