@@ -49,9 +49,8 @@ class User(UserMixin, db.Model):
     # Password Verification with Automatic Migration 25/08/2025
     def check_password(self, password):
         """
-        Check password against stored hash with automatic migration.
-        
-        Supports both bcrypt and SHA1 hashes, automatically upgrades SHA1 to bcrypt.
+        Check password against stored hash without auto-upgrade.
+        Supports both bcrypt and SHA1 hashes.
         """
         if not self.password_hash:
             return False
@@ -60,23 +59,16 @@ class User(UserMixin, db.Model):
         if self.password_hash.startswith('$2b$'):
             return check_password_hash(self.password_hash, password)
         else:
-            # Handle SHA1 hashes (legacy support)
+            # Handle SHA1 hashes (for users created via MySQL)
             import hashlib
             sha1_hash = hashlib.sha1(password.encode()).hexdigest()
-            """ Hybrid approach to check SHA1 and upgrade to bcrypt
-            if self.password_hash == sha1_hash:
-                # Auto-upgrade to bcrypt for security
-                self._upgrade_password_hash(password)
-                return True
-            
-            return False
-            """
-    # Internal method to upgrade password hash 25/08/2025
-    def _upgrade_password_hash(self, password):
-        """Upgrade SHA1 hash to bcrypt. 
+            return self.password_hash == sha1_hash
+
+    def upgrade_password_hash(self, password):
+        """
+        Manually upgrade SHA1 hash to bcrypt.
         Call this method when you want to upgrade a user's password.
         """
-        from app.extensions import db
         if self.password_hash and not self.password_hash.startswith('$2b$'):
             from app.extensions import db
             self.set_password(password)  # This uses bcrypt
