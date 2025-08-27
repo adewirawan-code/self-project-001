@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for, jsonify
+from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
-from app.extensions import db  # Changed import
+from app.extensions import db
 from app.models import User, Role
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -37,26 +37,28 @@ def add_user():
         role_id = request.form.get('role_id')
         password = request.form.get('password')
         
+        # Check if username exists
         if User.username_exists(username):
             flash('Username already exists!', 'danger')
             return render_template('admin/add_user.html', roles=roles)
         
+        new_user = User(
+            username=username,
+            email=email,
+            first_name=first_name,
+            last_name=last_name,
+            roleid=role_id,
+            is_active=True
+        )
+        new_user.set_password(password)
+        db.session.add(new_user)
         try:
-            new_user = User(
-                username=username,
-                email=email,
-                first_name=first_name,
-                last_name=last_name,
-                roleid=role_id
-            )
-            new_user.set_password(password)
-            db.session.add(new_user)
             db.session.commit()
-            flash('User created successfully!', 'success')
+            flash('User added successfully!', 'success')
             return redirect(url_for('admin.user_management'))
         except Exception as e:
             db.session.rollback()
-            flash(f'Error creating user: {str(e)}', 'danger')
+            flash(f'Error adding user: {e}', 'danger')
     
     return render_template('admin/add_user.html', roles=roles)
 

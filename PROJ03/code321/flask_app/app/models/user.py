@@ -4,12 +4,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import hashlib
 import os
 import logging
-from flask_app.logging_config import AuditLogger
+#from flask_app.logging_config import AuditLogger
 from datetime import datetime
 
 
 # Use the same instance as initialized in your app
-audit_logger = AuditLogger(enabled=True, log_level='DEBUG', log_folder='logs', max_mb=10)
+#audit_logger = AuditLogger(enabled=True, log_level='DEBUG', log_folder='logs', max_mb=10)
 class User(UserMixin, db.Model):
     __tablename__ = 'tUser'
 
@@ -42,14 +42,14 @@ class User(UserMixin, db.Model):
         """
         if force_bcrypt:
             # Always use bcrypt for new systems
-            self.password_hash = generate_password_hash(password, method='bcrypt')
+            self.password_hash = generate_password_hash(password)
         else:
             # For migration compatibility, use SHA1 if specified
             self.password_hash = hashlib.sha1(password.encode()).hexdigest()
 
     # Password Verification with Automatic Migration 25/08/2025      
     def check_password(self, password):
-        audit_logger.log('info', f"User '{self.username}' attempted login.")
+        #audit_logger.log('info', f"User '{self.username}' attempted login.")
         """
         Check password against stored hash.
         Allow Werkzeug's supported hashes (pbkdf2, bcrypt).
@@ -63,15 +63,15 @@ class User(UserMixin, db.Model):
         logger.debug(f"Stored password_hash: {self.password_hash}")
 
         if not self.password_hash:
-            audit_logger.log('warning', f"User '{self.username}' has no password hash set.")
+            #audit_logger.log('warning', f"User '{self.username}' has no password hash set.")
             return False
 
         if self.password_hash.startswith(('pbkdf2:', '$2b$', '$2a$', '$2y$')):
             result = check_password_hash(self.password_hash, password)
-            audit_logger.log('debug', f"Password check for '{self.username}': {result}")
+            #audit_logger.log('debug', f"Password check for '{self.username}': {result}")
             return result
         else:
-            audit_logger.log('warning', f"User '{self.username}' has unsupported hash format.")
+            #audit_logger.log('warning', f"User '{self.username}' has unsupported hash format.")
             return False
 
     def upgrade_password_hash(self, password):
