@@ -305,3 +305,127 @@
 2025-08-27 14:25:11,092 INFO werkzeug: 192.168.0.100 - - [27/Aug/2025 14:25:11] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
 2025-08-27 14:25:11,081 INFO werkzeug: 192.168.0.100 - - [27/Aug/2025 14:25:11] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
 2025-08-27 14:25:11,098 INFO werkzeug: 192.168.0.100 - - [27/Aug/2025 14:25:11] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 21:33:26,826 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-08-29 21:33:26,826 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-08-29 21:33:26,827 INFO werkzeug:  * Restarting with stat
+2025-08-29 21:33:27,542 WARNING werkzeug:  * Debugger is active!
+2025-08-29 21:33:27,686 INFO werkzeug:  * Debugger PIN: 118-518-120
+2025-08-29 21:35:46,461 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-08-29 21:35:46,461 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-08-29 21:35:46,462 INFO werkzeug:  * Restarting with stat
+2025-08-29 21:35:47,566 WARNING werkzeug:  * Debugger is active!
+2025-08-29 21:35:47,566 INFO werkzeug:  * Debugger PIN: 118-518-120
+2025-08-29 21:40:17,005 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[32mGET / HTTP/1.1[0m" 302 -
+2025-08-29 21:40:17,072 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "GET /login?next=/ HTTP/1.1" 200 -
+2025-08-29 21:40:17,141 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-29 21:40:17,142 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 21:40:17,154 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 21:40:17,193 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 21:40:17,378 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[33mGET /apple-touch-icon-precomposed.png HTTP/1.1[0m" 404 -
+2025-08-29 21:40:17,540 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:17] "[33mGET /apple-touch-icon.png HTTP/1.1[0m" 404 -
+2025-08-29 21:40:37,080 DEBUG user.auth: check_password called for username: ade
+2025-08-29 21:40:37,080 DEBUG user.auth: Plain password: ade123
+2025-08-29 21:40:37,080 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-08-29 21:40:37,806 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:37] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-29 21:40:38,036 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:38] "GET /index HTTP/1.1" 200 -
+2025-08-29 21:40:38,132 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:38] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 21:40:38,132 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:38] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 21:40:38,135 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:38] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-08-29 21:40:38,213 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:40:38] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 21:41:06,006 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:06] "GET /admin/users HTTP/1.1" 200 -
+2025-08-29 21:41:06,115 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 21:41:06,115 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:06] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 21:41:06,198 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 21:41:25,479 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:25] "[35m[1mGET /admin/roles HTTP/1.1[0m" 500 -
+2025-08-29 21:41:25,593 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:25] "GET /admin/roles?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-08-29 21:41:25,594 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:25] "GET /admin/roles?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 21:41:25,708 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:25] "GET /admin/roles?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-08-29 21:41:25,840 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:41:25] "[36mGET /admin/roles?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 21:42:29,528 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:29] "[35m[1mGET /admin/users/edit/3 HTTP/1.1[0m" 500 -
+2025-08-29 21:42:29,565 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:29] "GET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-08-29 21:42:29,596 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:29] "GET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 21:42:29,687 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:29] "GET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-08-29 21:42:29,801 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:29] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 21:42:57,829 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:57] "[32mGET /admin/users/delete/12 HTTP/1.1[0m" 302 -
+2025-08-29 21:42:57,927 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:57] "GET /admin/users HTTP/1.1" 200 -
+2025-08-29 21:42:58,018 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:58] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 21:42:58,019 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:58] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 21:42:58,063 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:42:58] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 21:43:03,562 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:43:03] "[35m[1mGET /admin/users/edit/11 HTTP/1.1[0m" 500 -
+2025-08-29 21:43:03,616 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:43:03] "GET /admin/users/edit/11?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-08-29 21:43:03,654 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:43:03] "GET /admin/users/edit/11?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 21:43:03,821 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:43:03] "GET /admin/users/edit/11?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-08-29 21:43:04,062 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:43:04] "[36mGET /admin/users/edit/11?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 21:44:55,598 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[35m[1mGET /admin/users/edit/3 HTTP/1.1[0m" 500 -
+2025-08-29 21:44:55,639 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-08-29 21:44:55,640 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-29 21:44:55,640 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-29 21:44:55,641 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 21:44:55,669 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 21:44:55] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-08-29 22:10:02,813 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-08-29 22:10:02,813 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-08-29 22:10:02,815 INFO werkzeug:  * Restarting with stat
+2025-08-29 22:10:03,494 WARNING werkzeug:  * Debugger is active!
+2025-08-29 22:10:03,495 INFO werkzeug:  * Debugger PIN: 118-518-120
+2025-08-29 22:10:32,634 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:32] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-08-29 22:10:32,670 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:32] "GET /login HTTP/1.1" 200 -
+2025-08-29 22:10:32,768 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:32] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:10:32,791 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:32] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:10:32,872 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-29 22:10:35,674 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:35] "GET /login HTTP/1.1" 200 -
+2025-08-29 22:10:35,748 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:35] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:10:35,786 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:35] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:10:38,801 DEBUG user.auth: check_password called for username: ade
+2025-08-29 22:10:38,802 DEBUG user.auth: Plain password: ade123
+2025-08-29 22:10:38,802 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-08-29 22:10:39,518 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-08-29 22:10:39,593 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "GET /index HTTP/1.1" 200 -
+2025-08-29 22:10:39,621 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-08-29 22:10:39,636 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 22:10:39,641 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:10:39,643 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:39] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:10:47,661 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:47] "GET /admin/users HTTP/1.1" 200 -
+2025-08-29 22:10:47,710 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:47] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 22:10:47,711 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:47] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:10:47,714 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:47] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:10:51,637 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:51] "[35m[1mGET /admin/users/edit/2 HTTP/1.1[0m" 500 -
+2025-08-29 22:10:51,664 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:51] "GET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-08-29 22:10:51,673 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:51] "GET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 22:10:51,700 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:51] "GET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-08-29 22:10:51,722 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:51] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 22:10:56,593 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:56] "[35m[1mGET /admin/users/edit/7 HTTP/1.1[0m" 500 -
+2025-08-29 22:10:56,819 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:56] "GET /admin/users/edit/7?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-08-29 22:10:56,910 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:56] "GET /admin/users/edit/7?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-08-29 22:10:57,036 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:57] "GET /admin/users/edit/7?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-08-29 22:10:57,153 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:10:57] "[36mGET /admin/users/edit/7?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 22:11:03,758 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:11:03] "GET /admin/users/add HTTP/1.1" 200 -
+2025-08-29 22:11:03,807 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:11:03] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:11:03,809 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:11:03] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 22:11:03,907 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:11:03] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:12:36,414 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:36] "[32mPOST /admin/users/add HTTP/1.1[0m" 302 -
+2025-08-29 22:12:36,533 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:36] "GET /admin/users HTTP/1.1" 200 -
+2025-08-29 22:12:36,615 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:36] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 22:12:36,615 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:36] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:12:36,657 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:36] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:12:48,303 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:48] "[35m[1mGET /admin/roles HTTP/1.1[0m" 500 -
+2025-08-29 22:12:48,352 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:48] "[36mGET /admin/roles?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-08-29 22:12:48,353 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:48] "[36mGET /admin/roles?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-29 22:12:48,353 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:12:48] "[36mGET /admin/roles?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 22:13:00,535 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:00] "GET /admin/users HTTP/1.1" 200 -
+2025-08-29 22:13:00,549 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:00] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-29 22:13:00,551 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:00] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-29 22:13:00,570 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:00] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-29 22:13:03,000 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:03] "[35m[1mGET /admin/users/edit/3 HTTP/1.1[0m" 500 -
+2025-08-29 22:13:03,059 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:03] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-08-29 22:13:03,059 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:03] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-29 22:13:03,070 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:03] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-29 22:13:03,163 INFO werkzeug: 192.168.0.11 - - [29/Aug/2025 22:13:03] "[36mGET /admin/users/edit/3?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
