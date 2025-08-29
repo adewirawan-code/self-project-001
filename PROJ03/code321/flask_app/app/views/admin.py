@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
 from app.extensions import db
 from app.models import User, Role
+from app.models.audit_log import AuditLog  
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -64,7 +65,7 @@ def add_user():
 
 @admin_bp.route('/users/edit/<int:user_id>', methods=['GET', 'POST'])
 def edit_user(user_id):
-    """Edit user"""
+    """Edit user with audit logging."""
     if not current_user.has_permission('user_update'):
         flash('Access denied. You need user update permission.', 'danger')
         return redirect(url_for('admin.user_management'))
@@ -74,9 +75,20 @@ def edit_user(user_id):
     
     if not user:
         flash('User not found!', 'danger')
-        return redirect(url_for('admin.user_management'))
+        return redirect(url_for('admin.user_management')) # User not found flash message
     
     if request.method == 'POST':
+        # Capture old data for audit log
+        old_data = {
+            'username': user.username,
+            'email': user.email,
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'roleid': user.roleid,
+            'is_active': user.is_active
+        }
+        
+        # Update user data
         user.email = request.form.get('email')
         user.first_name = request.form.get('first_name')
         user.last_name = request.form.get('last_name')
@@ -88,13 +100,28 @@ def edit_user(user_id):
         
         try:
             db.session.commit()
-            flash('User updated successfully!', 'success')
-            return redirect(url_for('admin.user_management'))
+            
+            # Log the action
+            new_data = {
+                'username': user.username,
+                'email': user.email,
+                'first_name': user.first_name,
+                'last_name': user.last_name,
+                'roleid': user.roleid,
+                'is_active': user.is_active
+            }
+            
+            from app.utils.audit_logger import AuditLogger
+            AuditLogger.log_user_update(current_user, user, old_data, new_data) # Log user update action
+
+            flash('User updated successfully!', 'success') # User update flash message
+            return redirect(url_for('admin.user_management')) 
+            
         except Exception as e:
             db.session.rollback()
             flash(f'Error updating user: {str(e)}', 'danger')
-    
-    return render_template('admin/edit_user.html', user=user, roles=roles)
+
+    return render_template('admin/edit_user.html', user=user, roles=roles) # Render edit user template
 
 @admin_bp.route('/users/delete/<int:user_id>')
 def delete_user(user_id):
@@ -122,3 +149,36 @@ def role_management():
     
     roles = Role.query.all()
     return render_template('admin/roles.html', roles=roles)
+
+@admin_bp.route('/audit-logs')
+def audit_logs():
+    """View audit logs."""
+    if not current_user.has_permission('user_read'):
+        flash('Access denied.', 'danger')
+        return redirect(url_for('admin.user_management'))
+    
+    page = request.args.get('page', 1, type=int)
+    per_page = 20
+    
+    logs = AuditLog.query.order_by(AuditLog.created_at.desc()).paginate(
+        page=page, per_page=per_page, error_out=False
+    )
+    
+    return render_template('admin/audit_logs.html', logs=logs)
+
+@admin_bp.route('/audit-logs/user/<int:user_id>')
+def user_audit_logs(user_id):
+    """View audit logs for a specific user."""
+    if not current_user.has_permission('user_read'):
+        flash('Access denied.', 'danger')
+        return redirect(url_for('admin.user_management'))
+    
+    user = User.query.get_or_404(user_id)
+    page = request.args.get('page', 1, type=int)
+    per_page = 20
+    
+    logs = AuditLog.query.filter_by(user_id=user_id).order_by(
+        AuditLog.created_at.desc()
+    ).paginate(page=page, per_page=per_page, error_out=False)
+    
+    return render_template('admin/audit_logs.html', logs=logs, user=user)
