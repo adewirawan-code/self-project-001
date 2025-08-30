@@ -4,7 +4,7 @@ from app import db
 from app.models.user import User
 from app.models.role import Role
 from app.models.audit_log import AuditLog
-from forms.user_edit_form import UserEditForm
+from app.forms.user_edit_form import UserEditForm
 import logging
 
 # Create blueprint
