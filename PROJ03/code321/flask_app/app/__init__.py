@@ -7,12 +7,14 @@ from flask import Flask
 from config import Config
 from app.extensions import db, login  # Import from extensions module
 from app.routes import admin_bp # Import admin blueprint
+from flask_login import LoginManager
+from app.models.user import User
 
 # Register blueprints
-app.register_blueprint(admin_bp)
-
+# app.register_blueprint(admin_bp)
+"""
 def create_app(config_class=Config):
-    """
+   
     Create and configure the Flask application.
     
     Args:
@@ -20,7 +22,7 @@ def create_app(config_class=Config):
         
     Returns:
         Flask: The configured Flask application instance
-    """
+    
     # Create Flask application instance
     app = Flask(__name__)
     
@@ -42,6 +44,28 @@ def create_app(config_class=Config):
     
     # Add test route
     add_test_route(app)
+    
+    return app
+"""
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object('config.Config')
+    
+    # Initialize extensions
+    db.init_app(app)
+    
+    # Initialize Login Manager
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login'
+    login_manager.init_app(app)
+    
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.query.get(int(user_id))
+    
+    # Import and register blueprints
+    from app.routes.admin import admin_bp
+    app.register_blueprint(admin_bp)
     
     return app
 
