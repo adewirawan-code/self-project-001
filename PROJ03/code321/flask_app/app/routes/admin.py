@@ -119,13 +119,3 @@ def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new
     except Exception as e:
         logger.error(f"Error logging audit trail: {str(e)}")
         # Don't raise exception as we don't want to interrupt the main operation
-
-# Debugging Route to List All Routes
-@admin_bp.before_app_first_request
-def list_routes():
-    """List all registered routes for debugging"""
-    from flask import current_app
-    print("=== Registered Routes ===")
-    for rule in current_app.url_map.iter_rules():
-        print(f"{rule.endpoint}: {rule.rule}")
-    print("=========================")
