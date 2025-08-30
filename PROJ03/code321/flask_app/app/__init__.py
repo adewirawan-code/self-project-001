@@ -6,6 +6,10 @@ This module creates and configures the Flask application instance.
 from flask import Flask
 from config import Config
 from app.extensions import db, login  # Import from extensions module
+from app.routes import admin_bp # Import admin blueprint
+
+# Register blueprints
+app.register_blueprint(admin_bp)
 
 def create_app(config_class=Config):
     """

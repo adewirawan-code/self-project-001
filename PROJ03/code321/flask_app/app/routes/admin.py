@@ -7,6 +7,9 @@ from app.models.audit_log import AuditLog
 from forms.user_edit_form import UserEditForm
 import logging
 
+# Create blueprint
+admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+
 # Configure logger
 logger = logging.getLogger(__name__)
 
