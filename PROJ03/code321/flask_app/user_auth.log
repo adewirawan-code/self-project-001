@@ -688,3 +688,41 @@
 2025-08-30 11:55:00,971 INFO werkzeug:  * Restarting with stat
 2025-08-30 11:55:01,431 WARNING werkzeug:  * Debugger is active!
 2025-08-30 11:55:01,433 INFO werkzeug:  * Debugger PIN: 440-766-808
+2025-08-30 11:55:35,679 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-08-30 11:55:35,679 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-08-30 11:55:35,683 INFO werkzeug:  * Restarting with stat
+2025-08-30 11:55:36,111 WARNING werkzeug:  * Debugger is active!
+2025-08-30 11:55:36,113 INFO werkzeug:  * Debugger PIN: 440-766-808
+2025-08-30 11:55:48,397 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:55:48] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-08-30 11:55:56,164 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:55:56] "[33mGET /index HTTP/1.1[0m" 404 -
+2025-08-30 11:55:59,038 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:55:59] "[33mGET /index HTTP/1.1[0m" 404 -
+2025-08-30 11:56:04,257 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:56:04] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-30 11:56:53,247 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:56:53] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-30 11:56:54,216 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:56:54] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-30 11:57:01,504 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/__init__.py', reloading
+2025-08-30 11:57:01,604 INFO werkzeug:  * Restarting with stat
+2025-08-30 11:57:02,037 WARNING werkzeug:  * Debugger is active!
+2025-08-30 11:57:02,039 INFO werkzeug:  * Debugger PIN: 440-766-808
+2025-08-30 11:57:06,312 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:06] "GET /index HTTP/1.1" 200 -
+2025-08-30 11:57:06,360 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-30 11:57:06,361 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:06] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-30 11:57:06,374 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:06] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-08-30 11:57:06,382 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-30 11:57:09,900 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:09] "GET /admin/users HTTP/1.1" 200 -
+2025-08-30 11:57:09,936 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:09] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-08-30 11:57:09,944 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:09] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-08-30 11:57:09,947 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:09] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-08-30 11:57:11,312 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:11] "[35m[1mGET /admin/users/edit/2 HTTP/1.1[0m" 500 -
+2025-08-30 11:57:11,350 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:11] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-08-30 11:57:11,351 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:11] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-08-30 11:57:11,376 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:11] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-30 11:57:11,412 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:57:11] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-08-30 12:01:49,218 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/views/admin.py', reloading
+2025-08-30 12:01:49,464 INFO werkzeug:  * Restarting with stat
+2025-08-30 12:01:50,593 WARNING werkzeug:  * Debugger is active!
+2025-08-30 12:01:50,631 INFO werkzeug:  * Debugger PIN: 440-766-808
+2025-08-30 12:02:03,886 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/views/admin.py', reloading
+2025-08-30 12:02:03,992 INFO werkzeug:  * Restarting with stat

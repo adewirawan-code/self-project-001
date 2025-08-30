@@ -12,17 +12,8 @@ from app.models.user import User
 
 # Register blueprints
 # app.register_blueprint(admin_bp)
-"""
+
 def create_app(config_class=Config):
-   
-    Create and configure the Flask application.
-    
-    Args:
-        config_class: Configuration class to use for the app
-        
-    Returns:
-        Flask: The configured Flask application instance
-    
     # Create Flask application instance
     app = Flask(__name__)
     
@@ -44,28 +35,6 @@ def create_app(config_class=Config):
     
     # Add test route
     add_test_route(app)
-    
-    return app
-"""
-def create_app():
-    app = Flask(__name__)
-    app.config.from_object('config.Config')
-    
-    # Initialize extensions
-    db.init_app(app)
-    
-    # Initialize Login Manager
-    login_manager = LoginManager()
-    login_manager.login_view = 'auth.login'
-    login_manager.init_app(app)
-    
-    @login_manager.user_loader
-    def load_user(user_id):
-        return User.query.get(int(user_id))
-    
-    # Import and register blueprints
-    from app.routes.admin import admin_bp
-    app.register_blueprint(admin_bp)
     
     return app
 
@@ -109,8 +78,8 @@ def register_blueprints(app):
         from app.views import bp as views_bp
         app.register_blueprint(views_bp)
         
-        # Register admin blueprint
-        from app.views.admin import admin_bp
+        # Register admin blueprint - FIXED IMPORT PATH
+        from app.routes.admin import admin_bp  # Changed from app.views.admin
         app.register_blueprint(admin_bp)
         
     except ImportError as e:

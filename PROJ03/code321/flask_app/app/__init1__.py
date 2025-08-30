@@ -21,7 +21,7 @@ def create_app(config_class=Config):
     from PROJ03.code321.flask_app.app.views.__init2__ import bp as views_bp
     app.register_blueprint(views_bp)
     
-    from app.views.admin import admin_bp
+    from PROJ03.code321.flask_app.app.views.admin2 import admin_bp
     app.register_blueprint(admin_bp)
 
     return app

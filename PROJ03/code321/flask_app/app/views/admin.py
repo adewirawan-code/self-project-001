@@ -1,108 +1,43 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask import render_template, redirect, url_for, flash, request, abort
 from flask_login import login_required, current_user
-from app.extensions import db
-from app.models import User, Role
-from app.models.audit_log import AuditLog  
+from app import db
+from app.models.user import User
+from app.models.role import Role
+from app.models.audit_log import AuditLog
+from app.forms.user_edit_form import UserEditForm  # Fixed import path
+import logging
 
+# Create blueprint
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
-@admin_bp.before_request
+# Configure logger
+logger = logging.getLogger(__name__)
+
+@admin_bp.route('/user_management')
 @login_required
-def require_admin_access():
-    """Check if user has admin access before allowing access to admin routes"""
-    if not current_user.has_permission('user_read'):
-        flash('Access denied. You do not have permission to access this area.', 'danger')
-        return redirect(url_for('views.index'))
-
-@admin_bp.route('/users')
 def user_management():
-    """User management main page"""
-    users = User.get_all_users()
-    roles = Role.query.all()
-    return render_template('admin/users.html', users=users, roles=roles)
+    if not current_user.has_permission('manage_users'):
+        abort(403)
+    
+    users = User.query.all()
+    return render_template('admin/user_management.html', users=users)
 
-@admin_bp.route('/users/add', methods=['GET', 'POST'])
-def add_user():
-    """Add new user"""
-    if not current_user.has_permission('user_create'):
-        flash('Access denied. You need user creation permission.', 'danger')
-        return redirect(url_for('admin.user_management'))
-    
-    roles = Role.query.all()
-    
-    if request.method == 'POST':
-        username = request.form.get('username')
-        email = request.form.get('email')
-        first_name = request.form.get('first_name')
-        last_name = request.form.get('last_name')
-        role_id = request.form.get('role_id')
-        password = request.form.get('password')
-        
-        # Check if username exists
-        if User.username_exists(username):
-            flash('Username already exists!', 'danger')
-            return render_template('admin/add_user.html', roles=roles)
-        
-        new_user = User(
-            username=username,
-            email=email,
-            first_name=first_name,
-            last_name=last_name,
-            roleid=role_id,
-            is_active=True
-        )
-        new_user.set_password(password)
-        db.session.add(new_user)
-        try:
-            db.session.commit()
-            flash('User added successfully!', 'success')
-            return redirect(url_for('admin.user_management'))
-        except Exception as e:
-            db.session.rollback()
-            flash(f'Error adding user: {e}', 'danger')
-    
-    return render_template('admin/add_user.html', roles=roles)
-
-@admin_bp.route('/users/edit/<int:user_id>', methods=['GET', 'POST'])
+@admin_bp.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
+@login_required
 def edit_user(user_id):
-    """Edit user with audit logging."""
-    if not current_user.has_permission('user_update'):
-        flash('Access denied. You need user update permission.', 'danger')
-        return redirect(url_for('admin.user_management'))
+    if not current_user.has_permission('manage_users'):
+        abort(403)
     
-    user = User.find_by_id(user_id)
-    roles = Role.query.all()
+    user = User.query.get_or_404(user_id)
+    form = UserEditForm(obj=user)
     
-    if not user:
-        flash('User not found!', 'danger')
-        return redirect(url_for('admin.user_management')) # User not found flash message
+    # Populate role choices
+    form.roleid.choices = [(role.role_id, role.role_name) for role in Role.query.all()]
     
-    if request.method == 'POST':
-        # Capture old data for audit log
-        old_data = {
-            'username': user.username,
-            'email': user.email,
-            'first_name': user.first_name,
-            'last_name': user.last_name,
-            'roleid': user.roleid,
-            'is_active': user.is_active
-        }
-        
-        # Update user data
-        user.email = request.form.get('email')
-        user.first_name = request.form.get('first_name')
-        user.last_name = request.form.get('last_name')
-        user.roleid = request.form.get('role_id')
-        user.is_active = 'is_active' in request.form
-        
-        if request.form.get('password'):
-            user.set_password(request.form.get('password'))
-        
+    if form.validate_on_submit():
         try:
-            db.session.commit()
-            
-            # Log the action
-            new_data = {
+            # Store original values for audit logging
+            original_values = {
                 'username': user.username,
                 'email': user.email,
                 'first_name': user.first_name,
@@ -111,74 +46,68 @@ def edit_user(user_id):
                 'is_active': user.is_active
             }
             
-            from app.utils.audit_logger import AuditLogger
-            AuditLogger.log_user_update(current_user, user, old_data, new_data) # Log user update action
-
-            flash('User updated successfully!', 'success') # User update flash message
-            return redirect(url_for('admin.user_management')) 
+            # Update user data
+            user.username = form.username.data
+            user.email = form.email.data
+            user.first_name = form.first_name.data
+            user.last_name = form.last_name.data
+            user.roleid = form.roleid.data
+            user.is_active = form.is_active.data
+            
+            # Update password if provided
+            if form.password.data:
+                user.set_password(form.password.data)
+            
+            # Commit changes to database
+            db.session.commit()
+            
+            # Log the audit trail
+            log_audit_trail(
+                user_id=current_user.userid,
+                action='UPDATE',
+                table_name='tUser',
+                record_id=user.userid,
+                old_values=original_values,
+                new_values={
+                    'username': user.username,
+                    'email': user.email,
+                    'first_name': user.first_name,
+                    'last_name': user.last_name,
+                    'roleid': user.roleid,
+                    'is_active': user.is_active
+                }
+            )
+            
+            flash('User updated successfully!', 'success')
+            return redirect(url_for('admin.user_management'))
             
         except Exception as e:
             db.session.rollback()
-            flash(f'Error updating user: {str(e)}', 'danger')
-
-    return render_template('admin/edit_user.html', user=user, roles=roles) # Render edit user template
-
-@admin_bp.route('/users/delete/<int:user_id>')
-def delete_user(user_id):
-    """Delete user (soft delete)"""
-    if not current_user.has_permission('user_delete'):
-        flash('Access denied. You need user delete permission.', 'danger')
-        return redirect(url_for('admin.user_management'))
+            logger.error(f"Error updating user: {str(e)}")
+            flash('Error updating user. Please try again.', 'danger')
     
-    user = User.find_by_id(user_id)
-    if user:
-        user.is_active = False
+    # Make sure to pass both form and user to the template
+    return render_template('admin/edit_user.html', form=form, user=user)
+
+def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new_values=None):
+    """
+    Log changes to the audit trail table
+    """
+    try:
+        audit_log = AuditLog(
+            user_id=user_id,
+            action=action,
+            table_name=table_name,
+            record_id=record_id,
+            old_values=str(old_values) if old_values else None,
+            new_values=str(new_values) if new_values else None,
+            ip_address=request.remote_addr,
+            user_agent=request.headers.get('User-Agent')
+        )
+        
+        db.session.add(audit_log)
         db.session.commit()
-        flash('User deleted successfully!', 'success')
-    else:
-        flash('User not found!', 'danger')
-    
-    return redirect(url_for('admin.user_management'))
-
-@admin_bp.route('/roles')
-def role_management():
-    """Role and permission management"""
-    if not current_user.has_permission('user_manage_roles'):
-        flash('Access denied. You need role management permission.', 'danger')
-        return redirect(url_for('admin.user_management'))
-    
-    roles = Role.query.all()
-    return render_template('admin/roles.html', roles=roles)
-
-@admin_bp.route('/audit-logs')
-def audit_logs():
-    """View audit logs."""
-    if not current_user.has_permission('user_read'):
-        flash('Access denied.', 'danger')
-        return redirect(url_for('admin.user_management'))
-    
-    page = request.args.get('page', 1, type=int)
-    per_page = 20
-    
-    logs = AuditLog.query.order_by(AuditLog.created_at.desc()).paginate(
-        page=page, per_page=per_page, error_out=False
-    )
-    
-    return render_template('admin/audit_logs.html', logs=logs)
-
-@admin_bp.route('/audit-logs/user/<int:user_id>')
-def user_audit_logs(user_id):
-    """View audit logs for a specific user."""
-    if not current_user.has_permission('user_read'):
-        flash('Access denied.', 'danger')
-        return redirect(url_for('admin.user_management'))
-    
-    user = User.query.get_or_404(user_id)
-    page = request.args.get('page', 1, type=int)
-    per_page = 20
-    
-    logs = AuditLog.query.filter_by(user_id=user_id).order_by(
-        AuditLog.created_at.desc()
-    ).paginate(page=page, per_page=per_page, error_out=False)
-    
-    return render_template('admin/audit_logs.html', logs=logs, user=user)
+        
+    except Exception as e:
+        logger.error(f"Error logging audit trail: {str(e)}")
+        # Don't raise exception as we don't want to interrupt the main operation
