@@ -654,3 +654,4 @@
 2025-08-30 11:36:00,813 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:36:00] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
 2025-08-30 11:36:00,827 INFO werkzeug: 192.168.0.100 - - [30/Aug/2025 11:36:00] "[36mGET /admin/users/edit/2?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
 2025-08-30 11:36:23,481 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/__init__.py', reloading
+2025-08-30 11:36:24,001 INFO werkzeug:  * Restarting with stat
