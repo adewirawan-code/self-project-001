@@ -1,6 +1,6 @@
 from app.extensions import db
-<<<<<<< HEAD
 from datetime import datetime
+from sqlalchemy.dialects.mysql import JSON
 
 # Audit Log Model
 class AuditLog(db.Model):
@@ -23,9 +23,9 @@ class AuditLog(db.Model):
     # String representation
     def __repr__(self):
         return f'<AuditLog {self.action} {self.table_name}.{self.record_id} by User {self.user_id}>' 
-=======
-from sqlalchemy.dialects.mysql import JSON
 
+
+"""
 # Audit log model
 class AuditLog(db.Model):
     __tablename__ = 'audit_logs'
@@ -50,7 +50,7 @@ class AuditLog(db.Model):
         return f'<AuditLog {self.action_type} {self.table_name} by {self.username}>'
     
     def to_dict(self): # 
-        """Convert audit log to dictionary for API responses."""
+        
         return {
             'log_id': self.log_id,
             'user_id': self.user_id,
@@ -65,4 +65,5 @@ class AuditLog(db.Model):
             'changes_text': self.changes_text,
             'created_at': self.created_at.isoformat() if self.created_at else None # Format as ISO 8601
         }
->>>>>>> 03851832bcd949fcd9f12883f40fbf09a35607fb
+
+"""
