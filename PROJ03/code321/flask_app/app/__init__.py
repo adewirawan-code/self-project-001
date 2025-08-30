@@ -7,6 +7,7 @@ from flask import Flask
 from config import Config
 from app.extensions import db, login  # Import from extensions module
 from app.routes import admin_bp # Import admin blueprint
+from app.views.admin import admin_bp  # Instead of from app.routes.admin
 from flask_login import LoginManager
 from app.models.user import User
 
