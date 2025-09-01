@@ -864,3 +864,375 @@
 2025-09-01 11:59:56,701 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 11:59:56] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
 2025-09-01 12:00:25,439 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/__init1__.py', reloading
 2025-09-01 12:00:25,696 INFO werkzeug:  * Restarting with stat
+2025-09-01 13:18:00,827 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 13:18:00,830 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 13:18:00,831 INFO werkzeug:  * Restarting with stat
+2025-09-01 13:18:01,825 WARNING werkzeug:  * Debugger is active!
+2025-09-01 13:18:01,829 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 13:18:30,674 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:18:30] "GET /index HTTP/1.1" 200 -
+2025-09-01 13:18:30,745 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:18:30] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:18:30,753 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:18:30] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:18:30,781 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:18:30] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 13:18:30,783 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:18:30] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:19:57,219 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:19:57] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:23:45,830 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:45] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:23:46,729 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:46] "GET /index HTTP/1.1" 200 -
+2025-09-01 13:23:46,764 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:46] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:23:46,796 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:46] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:23:46,807 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:46] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 13:23:46,835 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:46] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:23:51,963 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:23:51] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:32:39,306 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/admin.py', reloading
+2025-09-01 13:32:39,483 INFO werkzeug:  * Restarting with stat
+2025-09-01 13:34:35,855 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 13:34:35,859 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 13:34:35,860 INFO werkzeug:  * Restarting with stat
+2025-09-01 13:34:36,980 WARNING werkzeug:  * Debugger is active!
+2025-09-01 13:34:36,984 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 13:34:58,415 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:34:58] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:35:13,770 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:35:13] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:35:44,094 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:35:44] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:35:56,307 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:35:56] "[33mGET /admin/roles HTTP/1.1[0m" 404 -
+2025-09-01 13:36:12,450 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:36:12] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:36:24,417 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:36:24] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 13:56:54,768 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:56:54] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:57:58,314 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:57:58] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 13:57:58,350 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:57:58] "GET /login HTTP/1.1" 200 -
+2025-09-01 13:57:58,429 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:57:58] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:57:58,433 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:57:58] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:58:02,294 DEBUG user.auth: check_password called for username: cek
+2025-09-01 13:58:02,297 DEBUG user.auth: Plain password: cek123
+2025-09-01 13:58:02,300 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$FtouXV544FtofpAf$bfe916bd068af4d748220336453f99bcfb2e417d4eaca0e834c178d8d716cf67
+2025-09-01 13:58:02,624 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 13:58:02,758 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "GET /index HTTP/1.1" 200 -
+2025-09-01 13:58:02,832 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:58:02,841 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:58:02,862 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 13:58:02,891 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:02] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:58:06,761 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:06] "GET / HTTP/1.1" 200 -
+2025-09-01 13:58:06,818 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:58:06,873 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:06] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 13:58:06,890 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:06] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:58:06,904 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:58:08,879 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:08] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 13:58:08,891 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:08] "GET /login HTTP/1.1" 200 -
+2025-09-01 13:58:08,943 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:08] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:58:08,951 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:08] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:58:12,776 DEBUG user.auth: check_password called for username: admin
+2025-09-01 13:58:12,777 DEBUG user.auth: Plain password: admin123
+2025-09-01 13:58:12,777 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$oOXqjnWLM1Q6Cjts$dc1ad52ec879ad4d96aa8de131eb41bd20408c0a90e43479d33056d4b2344d92
+2025-09-01 13:58:13,075 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 13:58:13,109 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "GET /index HTTP/1.1" 200 -
+2025-09-01 13:58:13,173 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 13:58:13,183 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 13:58:13,193 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 13:58:13,222 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:13] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 13:58:18,404 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 13:58:18] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 14:20:20,652 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:20:20] "[31m[1mGET /admin/users HTTP/1.1[0m" 403 -
+2025-09-01 14:20:22,978 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:20:22] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:20:23,026 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:20:23] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:23:15,544 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/admin.py', reloading
+2025-09-01 14:23:15,768 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:23:16,326 WARNING werkzeug:  * Debugger is active!
+2025-09-01 14:23:16,328 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 14:23:29,047 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 14:23:29,049 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 14:23:29,052 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:23:29,516 WARNING werkzeug:  * Debugger is active!
+2025-09-01 14:23:29,518 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 14:23:39,389 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:39] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 14:23:39,422 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:39] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:23:39,514 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:39] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:23:39,522 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:39] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:23:45,717 DEBUG user.auth: check_password called for username: ade
+2025-09-01 14:23:45,718 DEBUG user.auth: Plain password: ade123
+2025-09-01 14:23:45,718 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 14:23:46,030 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:23:46,101 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:23:46,193 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:23:46,205 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:23:46,307 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:23:46,378 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:46] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:23:51,321 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:23:51,330 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:51] "[35m[1mGET /admin/users HTTP/1.1[0m" 500 -
+2025-09-01 14:23:51,393 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:51] "GET /admin/users?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-09-01 14:23:51,400 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:51] "GET /admin/users?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-09-01 14:23:51,509 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:51] "GET /admin/users?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-09-01 14:23:51,613 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:23:51] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-09-01 14:29:35,711 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:35] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:29:35,746 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:35] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:29:35,787 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:35] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:29:35,816 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:35] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:29:35,839 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:35] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:29:42,292 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:29:42,300 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:42] "[35m[1mGET /admin/users HTTP/1.1[0m" 500 -
+2025-09-01 14:29:42,348 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:42] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-09-01 14:29:42,350 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:42] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-09-01 14:29:42,367 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:29:42] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-09-01 14:33:51,593 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 14:33:51,601 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 14:33:51,602 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:33:52,291 WARNING werkzeug:  * Debugger is active!
+2025-09-01 14:33:52,293 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 14:33:59,672 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:33:59] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 14:33:59,704 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:33:59] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:33:59,803 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:33:59] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:33:59,815 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:33:59] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:34:03,606 DEBUG user.auth: check_password called for username: ade
+2025-09-01 14:34:03,607 DEBUG user.auth: Plain password: ade123
+2025-09-01 14:34:03,611 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 14:34:04,057 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:34:04,153 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:34:04,241 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:34:04,248 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:34:04,267 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:34:04,299 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:04] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:34:08,417 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:34:08,433 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:08] "[35m[1mGET /admin/users HTTP/1.1[0m" 500 -
+2025-09-01 14:34:08,483 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:08] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-09-01 14:34:08,483 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:08] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-09-01 14:34:08,509 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:34:08] "[36mGET /admin/users?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-09-01 14:35:13,782 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/admin.py', reloading
+2025-09-01 14:35:13,932 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:35:14,478 WARNING werkzeug:  * Debugger is active!
+2025-09-01 14:35:14,481 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 14:35:17,211 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:35:17,215 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 14:35:17,287 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:35:17,358 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:35:17,370 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:35:17,395 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:35:17,402 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:17] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:35:19,932 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:35:19,938 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:19] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 14:35:19,992 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:19] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:35:20,053 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:20] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:35:20,058 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:20] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:35:20,077 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:20] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:35:20,093 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:20] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:35:22,278 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 14:35:22,281 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 14:35:22,327 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:35:22,382 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:35:22,396 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:35:22,399 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:35:22,408 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:35:22] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:36:20,837 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/__init1__.py', reloading
+2025-09-01 14:36:21,087 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:38:00,515 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 14:38:00,518 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 14:38:00,521 INFO werkzeug:  * Restarting with stat
+2025-09-01 14:38:01,141 WARNING werkzeug:  * Debugger is active!
+2025-09-01 14:38:01,150 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 14:38:19,167 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:19] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 14:38:19,201 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:19] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:38:19,269 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:19] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:38:19,279 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:19] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:38:26,281 DEBUG user.auth: check_password called for username: ade
+2025-09-01 14:38:26,281 DEBUG user.auth: Plain password: ade123
+2025-09-01 14:38:26,281 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 14:38:26,674 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:38:26,738 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:38:26,816 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:38:26,840 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:38:26,847 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:38:26,866 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:26] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:38:38,695 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:38:38] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-09-01 14:39:44,632 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:44] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-09-01 14:39:47,515 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:47] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:39:47,565 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:47] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:39:49,257 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:49] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 14:39:49,265 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:49] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:39:49,296 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:49] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:39:49,299 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:49] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:39:53,019 DEBUG user.auth: check_password called for username: ade
+2025-09-01 14:39:53,020 DEBUG user.auth: Plain password: ade
+2025-09-01 14:39:53,023 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 14:39:53,303 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:53] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:39:53,312 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:53] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:39:53,348 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:53] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:39:53,350 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:53] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:39:59,456 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:59] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:39:59,466 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:59] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:39:59,495 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:59] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:39:59,498 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:39:59] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:40:35,235 DEBUG user.auth: check_password called for username: ade
+2025-09-01 14:40:35,235 DEBUG user.auth: Plain password: ade123
+2025-09-01 14:40:35,235 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 14:40:35,546 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 14:40:35,715 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:40:35,784 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:40:35,797 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:40:35,807 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:40:35,813 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:35] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:40:46,457 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:46] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-09-01 14:40:50,425 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:50] "[33mGET /admin/users/add HTTP/1.1[0m" 404 -
+2025-09-01 14:40:52,712 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:52] "[33mGET /admin/roles HTTP/1.1[0m" 404 -
+2025-09-01 14:40:54,755 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:54] "GET /index HTTP/1.1" 200 -
+2025-09-01 14:40:54,803 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:54] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 14:40:54,812 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:54] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 14:40:54,824 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:54] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 14:40:54,836 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:40:54] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:41:06,501 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:41:06] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 14:41:06,510 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:41:06] "GET /login HTTP/1.1" 200 -
+2025-09-01 14:41:06,555 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:41:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 14:41:06,558 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 14:41:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:48:53,909 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 16:48:53,913 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 16:48:53,916 INFO werkzeug:  * Restarting with stat
+2025-09-01 16:48:54,529 WARNING werkzeug:  * Debugger is active!
+2025-09-01 16:48:54,538 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 16:49:11,444 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:11] "[33mGET /admin/debug/routes HTTP/1.1[0m" 404 -
+2025-09-01 16:49:14,638 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:14] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:49:14,689 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:14] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:49:14,709 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:14] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:49:14,718 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:14] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:49:14,720 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:14] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:49:51,357 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:51] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 16:49:51,382 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:51] "GET /login HTTP/1.1" 200 -
+2025-09-01 16:49:51,444 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:51] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:49:51,448 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:49:51] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:50:10,647 DEBUG user.auth: check_password called for username: ade
+2025-09-01 16:50:10,649 DEBUG user.auth: Plain password: ade123
+2025-09-01 16:50:10,651 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 16:50:11,031 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 16:50:11,075 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:50:11,130 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:50:11,134 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:50:11,157 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:50:11,163 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:11] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:50:23,561 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:50:23] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-09-01 16:51:13,749 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:51:13] "[33mGET /admin/users HTTP/1.1[0m" 404 -
+2025-09-01 16:51:39,259 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/__init__.py', reloading
+2025-09-01 16:51:39,411 INFO werkzeug:  * Restarting with stat
+2025-09-01 16:51:40,030 WARNING werkzeug:  * Debugger is active!
+2025-09-01 16:51:40,031 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 16:53:28,491 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/__init__.py', reloading
+2025-09-01 16:53:28,665 INFO werkzeug:  * Restarting with stat
+2025-09-01 16:53:29,318 WARNING werkzeug:  * Debugger is active!
+2025-09-01 16:53:29,318 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 16:53:46,636 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-01 16:53:46,636 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-01 16:53:46,641 INFO werkzeug:  * Restarting with stat
+2025-09-01 16:53:47,144 WARNING werkzeug:  * Debugger is active!
+2025-09-01 16:53:47,148 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 16:54:04,211 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:04] "GET / HTTP/1.1" 200 -
+2025-09-01 16:54:04,277 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:04] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:04,279 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:04] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:54:04,308 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:04] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:54:04,316 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:04] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:54:06,572 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:06] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 16:54:06,586 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:06] "GET /login HTTP/1.1" 200 -
+2025-09-01 16:54:06,635 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:06,636 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:54:13,870 DEBUG user.auth: check_password called for username: cek
+2025-09-01 16:54:13,870 DEBUG user.auth: Plain password: cek123
+2025-09-01 16:54:13,870 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$FtouXV544FtofpAf$bfe916bd068af4d748220336453f99bcfb2e417d4eaca0e834c178d8d716cf67
+2025-09-01 16:54:14,414 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 16:54:14,446 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:54:14,518 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:54:14,524 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:14,525 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:54:14,529 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:14] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:54:37,216 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:37] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 16:54:37,226 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:37] "GET /login HTTP/1.1" 200 -
+2025-09-01 16:54:37,268 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:37] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:37,269 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:37] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:54:43,714 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:43] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 16:54:43,722 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:43] "GET /login HTTP/1.1" 200 -
+2025-09-01 16:54:43,757 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:43] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:43,761 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:43] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:54:52,913 DEBUG user.auth: check_password called for username: ade
+2025-09-01 16:54:52,913 DEBUG user.auth: Plain password: ade123
+2025-09-01 16:54:52,913 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 16:54:53,249 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 16:54:53,290 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:54:53,338 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:54:53,340 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:54:53,350 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:54:53,358 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:54:53] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:55:18,006 ERROR app.routes.admin: Error in user_management: 403 Forbidden: You don't have the permission to access the requested resource. It is either read-protected or not readable by the server.
+2025-09-01 16:55:18,008 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 16:55:18,056 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:55:18,107 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:55:18,123 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:55:18,130 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:55:18,137 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:55:18] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 16:58:49,109 ERROR app.routes.admin: Error in user_management: Could not build url for endpoint 'admin.delete_user' with values ['user_id']. Did you mean 'admin.edit_user' instead?
+2025-09-01 16:58:49,111 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 16:58:49,144 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "GET /index HTTP/1.1" 200 -
+2025-09-01 16:58:49,225 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 16:58:49,225 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 16:58:49,228 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 16:58:49,240 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 16:58:49] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:02:59,085 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:02:59] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 17:02:59,093 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:02:59] "GET /login HTTP/1.1" 200 -
+2025-09-01 17:02:59,163 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:02:59] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:02:59,168 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:02:59] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:03:08,134 DEBUG user.auth: check_password called for username: ade
+2025-09-01 17:03:08,135 DEBUG user.auth: Plain password: ade123
+2025-09-01 17:03:08,136 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-01 17:03:08,475 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-01 17:03:08,539 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "GET /index HTTP/1.1" 200 -
+2025-09-01 17:03:08,598 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:03:08,602 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:03:08,603 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 17:03:08,628 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:08] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:03:15,509 ERROR app.routes.admin: Error in user_management: Could not build url for endpoint 'admin.delete_user' with values ['user_id']. Did you mean 'admin.edit_user' instead?
+2025-09-01 17:03:15,511 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "[32mGET /admin/users HTTP/1.1[0m" 302 -
+2025-09-01 17:03:15,541 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "GET /index HTTP/1.1" 200 -
+2025-09-01 17:03:15,589 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:03:15,592 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-01 17:03:15,600 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:03:15,607 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:03:15] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:06:56,275 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/admin.py', reloading
+2025-09-01 17:06:56,484 INFO werkzeug:  * Restarting with stat
+2025-09-01 17:06:57,111 WARNING werkzeug:  * Debugger is active!
+2025-09-01 17:06:57,113 INFO werkzeug:  * Debugger PIN: 442-896-119
+2025-09-01 17:07:14,775 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:14] "GET /admin/users HTTP/1.1" 200 -
+2025-09-01 17:07:14,835 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:14] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:07:14,842 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:14] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:07:14,886 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:14] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:07:36,598 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:36] "[31m[1mGET /admin/users/delete/1 HTTP/1.1[0m" 405 -
+2025-09-01 17:07:48,210 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:48] "GET /admin/edit_user/1 HTTP/1.1" 200 -
+2025-09-01 17:07:48,260 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:48] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:07:48,268 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:07:48] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:08:01,902 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:01] "[35m[1mPOST /admin/edit_user/1 HTTP/1.1[0m" 500 -
+2025-09-01 17:08:01,945 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:01] "GET /admin/edit_user/1?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-09-01 17:08:01,950 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:01] "GET /admin/edit_user/1?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-09-01 17:08:01,976 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:01] "GET /admin/edit_user/1?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-09-01 17:08:02,103 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:02] "[36mGET /admin/edit_user/1?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-09-01 17:08:09,132 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:09] "GET /admin/edit_user/1 HTTP/1.1" 200 -
+2025-09-01 17:08:14,427 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:14] "GET /admin/users/add HTTP/1.1" 200 -
+2025-09-01 17:08:14,471 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:14] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:08:14,477 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:14] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:08:14,490 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:14] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:08:45,132 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:45] "GET /admin/users HTTP/1.1" 200 -
+2025-09-01 17:08:45,179 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:45] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-01 17:08:45,184 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:45] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-01 17:08:45,198 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:08:45] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:09:13,699 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:09:13] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-01 17:09:13,715 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:09:13] "GET /login HTTP/1.1" 200 -
+2025-09-01 17:09:13,776 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:09:13] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-01 17:09:13,780 INFO werkzeug: 192.168.0.100 - - [01/Sep/2025 17:09:13] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -

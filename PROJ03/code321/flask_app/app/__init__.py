@@ -7,7 +7,7 @@ from flask import Flask
 from config import Config
 from app.extensions import db, login  # Import from extensions module
 from app.routes import admin_bp # Import admin blueprint
-from PROJ03.code321.flask_app.app.views.admin import admin_bp  # Instead of from app.routes.admin
+from app.views.admin1 import admin_bp  # Instead of from app.routes.admin
 from flask_login import LoginManager
 from app.models.user import User
 
@@ -82,6 +82,13 @@ def register_blueprints(app):
         # Register admin blueprint - FIXED IMPORT PATH
         from app.routes.admin import admin_bp  # Changed from app.views.admin
         app.register_blueprint(admin_bp)
+
+        # Debug print
+        print(f"✅ Registered admin blueprint with prefix: {admin_bp.url_prefix}")
+
+        # Print success message
+        print("✅ Blueprints registered successfully")
+        print(f"✅ Admin blueprint prefix: {admin_bp.url_prefix}")
         
     except ImportError as e:
         # Handle import errors gracefully during app creation
