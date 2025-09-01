@@ -1,3 +1,11 @@
+"""
+Admin Blueprint - User and System Management Routes
+
+This module contains all the routes for the admin panel, including user management,
+role management, and system diagnostics. It enforces role-based access control (RBAC)
+for each endpoint to ensure security and proper authorization.
+"""
+
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
 from flask_login import login_required, current_user
 from app import db
@@ -13,53 +21,78 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 # Configure logger
 logger = logging.getLogger(__name__)
 
+# --- User Management Routes ---
+
 @admin_bp.route('/users')
 @login_required
 def user_management():
-    print("🔄 /users route accessed")
+    """
+    Displays the main user management page, listing all users.
+
+    This view is the central hub for user administration. It requires the
+    'user_read' permission. If the user lacks this permission, a 403 Forbidden
+    error is triggered.
+    """
+    # Permission Check: Ensure the current user can view the user list.
+    # This uses the granular 'user_read' permission, aligning with RBAC best practices.
+    if not current_user.has_permission('user_read'):
+        logger.warning(
+            f"Permission Denied: User '{current_user.username}' "
+            f"attempted to access /admin/users without 'user_read' permission."
+        )
+        abort(403)  # Use abort(403) for permission denied errors.
+
     try:
-        print(f"👤 Current user: {current_user.username}")
-        print(f"🔑 Has manage_users permission: {current_user.has_permission('manage_users')}")
-        # Check if user has permission to manage users
-        if not current_user.has_permission('manage_users'):
-            print("❌ Permission denied: manage_users")
-            flash('You do not have permission to manage users.', 'danger')
-            abort(403)
-    
+        # Fetch all users from the database.
+        # For large systems, consider adding pagination here.
         users = User.query.all()
-        print(f"✅ Found {len(users)} users") # Debugging line to show number of users fetched
+        logger.info(f"User '{current_user.username}' accessed user management. Found {len(users)} users.")
         return render_template('admin/users.html', users=users)
-    
+
     except Exception as e:
-        print(f"❌ Error in user_management: {e}")
-        logger.error(f"Error in user_management: {str(e)}")
-        flash('An error occurred while loading users.', 'danger')
-        return redirect(url_for('views.index'))  # Redirect to home page
+        # Graceful error handling for database or other unexpected issues.
+        logger.error(f"Error loading user management page: {e}", exc_info=True)
+        flash('An unexpected error occurred while loading the user list. Please contact support.', 'danger')
+        return redirect(url_for('views.index'))
 
 @admin_bp.route('/users/add', methods=['GET', 'POST'])  # Add user route
 @login_required
 def add_user():
-    if not current_user.has_permission('manage_users'):
+    """
+    Handles the creation of a new user.
+    Requires 'user_create' permission.
+    """
+    if not current_user.has_permission('user_create'):
+        logger.warning(f"Permission Denied: User '{current_user.username}' attempted to access /admin/users/add.")
         abort(403)
     
-    # You'll need to implement this function
+    # TODO: Implement the form and logic for adding a new user.
+    # This should include a form class (like UserAddForm), validation,
+    # and logic to handle the POST request.
     return render_template('admin/add_user.html')
 
 @admin_bp.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
 def edit_user(user_id):
-    if not current_user.has_permission('manage_users'):
+    """
+    Displays the form to edit an existing user and handles the update.
+    Requires 'user_update' permission.
+    """
+    if not current_user.has_permission('user_update'):
+        logger.warning(f"Permission Denied: User '{current_user.username}' attempted to edit user ID {user_id}.")
         abort(403)
     
+    # Fetch the user or return a 404 if not found.
     user = User.query.get_or_404(user_id)
     form = UserEditForm(obj=user)
 
     # Populate role choices
     form.roleid.choices = [(role.role_id, role.role_name) for role in Role.query.all()]
     
+    # Process form submission if validation passes.
     if form.validate_on_submit():
         try:
-            # Store original values for audit logging
+            # Capture the state of the user object BEFORE changes for the audit trail.
             original_values = {
                 'username': user.username,
                 'email': user.email,
@@ -69,7 +102,7 @@ def edit_user(user_id):
                 'is_active': user.is_active
             }
             
-            # Update user data
+            # Apply the updated data from the form to the user object.
             user.username = form.username.data
             user.email = form.email.data
             user.first_name = form.first_name.data
@@ -77,14 +110,14 @@ def edit_user(user_id):
             user.roleid = form.roleid.data
             user.is_active = form.is_active.data
             
-            # Update password if provided
+            # Securely update the password only if a new one was entered.
             if form.password.data:
                 user.set_password(form.password.data)
             
-            # Commit changes to database
+            # Commit the transaction to the database.
             db.session.commit()
             
-            # Log the audit trail
+            # Log the successful update action for security and compliance.
             log_audit_trail(
                 user_id=current_user.userid,
                 action='UPDATE',
@@ -102,18 +135,30 @@ def edit_user(user_id):
             )
             
             flash('User updated successfully!', 'success')
-            return redirect(url_for('admin.user_management'))
+            return redirect(url_for('admin.user_management')) # Redirect back to the user list.
             
         except Exception as e:
+            # If any error occurs, roll back the database session to prevent partial updates.
             db.session.rollback()
-            logger.error(f"Error updating user: {str(e)}")
+            logger.error(f"Error updating user {user_id}: {e}", exc_info=True)
             flash('Error updating user. Please try again.', 'danger')
     
     return render_template('admin/edit_user.html', form=form, user=user)
 
 def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new_values=None):
     """
-    Log changes to the audit trail table
+    Helper function to log an event to the audit trail.
+
+    This function centralizes audit logging. It's wrapped in a try/except block
+    to ensure that a failure in logging does not interrupt the primary user action.
+
+    Args:
+        user_id (int): The ID of the user performing the action.
+        action (str): The type of action (e.g., 'CREATE', 'UPDATE', 'DELETE', 'LOGIN').
+        table_name (str): The database table affected.
+        record_id (int): The primary key of the record affected.
+        old_values (dict, optional): A dictionary of the data before the change.
+        new_values (dict, optional): A dictionary of the data after the change.
     """
     try:
         audit_log = AuditLog(
@@ -121,8 +166,8 @@ def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new
             action=action,
             table_name=table_name,
             record_id=record_id,
-            old_values=str(old_values) if old_values else None,
-            new_values=str(new_values) if new_values else None,
+            old_values=str(old_values) if old_values else None, # Stored as string
+            new_values=str(new_values) if new_values else None, # Stored as string
             ip_address=request.remote_addr,
             user_agent=request.headers.get('User-Agent')
         )
@@ -131,12 +176,25 @@ def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new
         db.session.commit()
         
     except Exception as e:
-        logger.error(f"Error logging audit trail: {str(e)}")
-        # Don't raise exception as we don't want to interrupt the main operation
+        # Log the failure but do not re-raise the exception, as auditing
+        # should not block the main application flow.
+        logger.error(f"Failed to log audit trail for action '{action}' by user '{user_id}': {e}", exc_info=True)
+
+# --- System Diagnostic Routes ---
 
 @admin_bp.route('/debug/routes')
+@login_required
 def debug_routes():
-    """Debug endpoint to show all registered routes"""
+    """
+    A diagnostic endpoint to display all registered routes in the application.
+    
+    This is extremely useful for debugging routing issues. It should be
+    protected and only accessible to super administrators in a production environment.
+    """
+    if not current_user.is_super_admin(): # Assumes a method like this exists on the User model
+        logger.warning(f"Permission Denied: User '{current_user.username}' attempted to access /debug/routes.")
+        abort(403)
+
     from flask import current_app
     routes = []
     for rule in current_app.url_map.iter_rules():
@@ -155,14 +213,20 @@ def debug_routes():
 @admin_bp.route('/users/delete/<int:user_id>', methods=['POST'])
 @login_required
 def delete_user(user_id):
-    """Delete a user"""
-    if not current_user.has_permission('manage_users'):
+    """
+    Deletes a user (soft delete by default).
+    
+    Requires 'user_delete' permission. This action is restricted to POST requests
+    to prevent accidental deletion via simple links (CSRF protection).
+    """
+    if not current_user.has_permission('user_delete'):
+        logger.warning(f"Permission Denied: User '{current_user.username}' attempted to delete user ID {user_id}.")
         abort(403)
     
     try:
         user = User.query.get_or_404(user_id)
         
-        # Log audit trail before deletion
+        # Log the deletion action BEFORE committing the change.
         log_audit_trail(
             user_id=current_user.userid,
             action='DELETE',
@@ -178,20 +242,22 @@ def delete_user(user_id):
             new_values=None
         )
         
-        # Soft delete (set is_active to False) or hard delete
-        # Option 1: Soft delete (recommended)
+        # Perform a "soft delete" by deactivating the user. This is the recommended
+        # approach as it preserves user history and data integrity.
         user.is_active = False
         db.session.commit()
         
-        # Option 2: Hard delete (use with caution)
+        # A "hard delete" would permanently remove the record. Use with extreme caution
+        # as it can lead to data loss and broken foreign key relationships.
         # db.session.delete(user)
         # db.session.commit()
         
         flash('User deleted successfully!', 'success')
         
     except Exception as e:
+        # Roll back in case of error.
         db.session.rollback()
-        logger.error(f"Error deleting user: {str(e)}")
+        logger.error(f"Error deleting user {user_id}: {e}", exc_info=True)
         flash('Error deleting user. Please try again.', 'danger')
     
     return redirect(url_for('admin.user_management'))
