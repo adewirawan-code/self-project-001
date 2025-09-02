@@ -65,11 +65,52 @@ def add_user():
     if not current_user.has_permission('user_create'):
         logger.warning(f"Permission Denied: User '{current_user.username}' attempted to access /admin/users/add.")
         abort(403)
-    
-    # TODO: Implement the form and logic for adding a new user.
-    # This should include a form class (like UserAddForm), validation,
-    # and logic to handle the POST request.
-    return render_template('admin/add_user.html')
+
+    if request.method == 'POST':
+        try:
+            username = request.form.get('username')
+            email = request.form.get('email')
+            password = request.form.get('password')
+            roleid = request.form.get('roleid')
+
+            # A more robust solution would use a WTForms class for validation
+            if not all([username, email, password, roleid]):
+                flash('Username, Email, Password, and Role are required fields.', 'danger')
+            elif User.query.filter_by(username=username).first():
+                flash('Username already exists.', 'danger')
+            elif User.query.filter_by(email=email).first():
+                flash('Email address already in use.', 'danger')
+            else:
+                new_user = User(
+                    username=username,
+                    email=email,
+                    first_name=request.form.get('first_name'),
+                    last_name=request.form.get('last_name'),
+                    roleid=int(roleid),
+                    is_active=True  # New users are active by default
+                )
+                new_user.set_password(password)
+                db.session.add(new_user)
+                db.session.commit()
+
+                log_audit_trail(
+                    user_id=current_user.userid,
+                    action='CREATE',
+                    table_name='tUser',
+                    record_id=new_user.userid,
+                    new_values={'username': new_user.username, 'email': new_user.email, 'roleid': new_user.roleid}
+                )
+                flash('User created successfully!', 'success')
+                return redirect(url_for('admin.user_management'))
+
+        except Exception as e:
+            db.session.rollback()
+            logger.error(f"Error adding new user: {e}", exc_info=True)
+            flash('An error occurred while adding the user. Please try again.', 'danger')
+
+    # For GET request, or if POST validation fails, render form with roles
+    roles = Role.query.order_by(Role.role_name).all()
+    return render_template('admin/add_user.html', roles=roles)
 
 @admin_bp.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
