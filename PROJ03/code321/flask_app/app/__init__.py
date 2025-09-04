@@ -5,9 +5,8 @@ This module creates and configures the Flask application instance.
 
 from flask import Flask
 from config import Config
-from app.extensions import db, login  # Import from extensions module
-from app.routes import admin_bp # Import admin blueprint
-from app.views.admin1 import admin_bp  # Instead of from app.routes.admin
+from app.extensions import db, login
+from app.routes import admin_bp, application_bp # Import blueprints
 from flask_login import LoginManager
 from app.models.user import User
 
@@ -80,12 +79,12 @@ def register_blueprints(app):
         app.register_blueprint(views_bp)
         
         # Register admin blueprint - FIXED IMPORT PATH
-        from app.routes.admin import admin_bp  # Changed from app.views.admin
         app.register_blueprint(admin_bp)
+        app.register_blueprint(application_bp)
 
         # Debug print
         print(f"✅ Registered admin blueprint with prefix: {admin_bp.url_prefix}")
-
+        print(f"✅ Registered application blueprint with prefix: {application_bp.url_prefix}")
         # Print success message
         print("✅ Blueprints registered successfully")
         print(f"✅ Admin blueprint prefix: {admin_bp.url_prefix}")
