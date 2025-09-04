@@ -11,6 +11,7 @@ from flask_login import login_required, current_user
 from app import db
 from app.models.user import User
 from app.models.role import Role
+from app.models.role import Permission
 from app.models.audit_log import AuditLog
 from app.forms.user_edit_form import UserEditForm
 import logging
@@ -220,6 +221,79 @@ def log_audit_trail(user_id, action, table_name, record_id, old_values=None, new
         # Log the failure but do not re-raise the exception, as auditing
         # should not block the main application flow.
         logger.error(f"Failed to log audit trail for action '{action}' by user '{user_id}': {e}", exc_info=True)
+
+# --- Role & Permission Management ---
+
+@admin_bp.route('/roles', methods=['GET', 'POST'])
+@login_required
+def manage_roles():
+    """
+    Manages role-based permissions.
+    
+    GET: Displays a matrix of roles and their assigned permissions.
+    POST: Updates permissions for a given role.
+    
+    Requires 'user_manage_roles' permission, typically reserved for Super Administrators.
+    """
+    # This permission is granted to the Super Administrator role by default.
+    if not current_user.has_permission('user_manage_roles'):
+        logger.warning(
+            f"Permission Denied: User '{current_user.username}' "
+            f"attempted to access /admin/roles without 'user_manage_roles' permission."
+        )
+        abort(403)
+
+    if request.method == 'POST':
+        try:
+            role_id = request.form.get('role_id')
+            # Use `getlist` to capture all checked permission IDs for the role
+            assigned_permission_ids = set(map(int, request.form.getlist(f'permissions_{role_id}')))
+            
+            role = Role.query.get_or_404(role_id)
+            
+            # Get current permissions for audit logging
+            original_permission_ids = {p.permission_id for p in role.permissions}
+            
+            if original_permission_ids != assigned_permission_ids:
+                # Efficiently update permissions
+                role.permissions = Permission.query.filter(Permission.permission_id.in_(assigned_permission_ids)).all()
+                db.session.commit()
+
+                # Log the change to the audit trail
+                log_audit_trail(
+                    user_id=current_user.userid,
+                    action='UPDATE_ROLE_PERMISSIONS',
+                    table_name='role_permissions',
+                    record_id=role.role_id,
+                    old_values={'permissions': sorted(list(original_permission_ids))},
+                    new_values={'permissions': sorted(list(assigned_permission_ids))}
+                )
+                flash(f"Permissions for role '{role.role_name}' updated successfully.", 'success')
+            else:
+                flash(f"No changes detected for role '{role.role_name}'.", 'info')
+
+        except Exception as e:
+            db.session.rollback()
+            logger.error(f"Error updating role permissions: {e}", exc_info=True)
+            flash('An error occurred while updating permissions. Please try again.', 'danger')
+        
+        return redirect(url_for('admin.manage_roles'))
+
+    # For GET request, prepare data for the template
+    try:
+        roles = Role.query.order_by(Role.role_id).all()
+        permissions = Permission.query.order_by(Permission.category, Permission.permission_name).all()
+        
+        # Group permissions by category for a cleaner UI
+        permissions_by_category = {}
+        for p in permissions:
+            permissions_by_category.setdefault(p.category, []).append(p)
+            
+        return render_template('admin/roles.html', roles=roles, permissions_by_category=permissions_by_category)
+    except Exception as e:
+        logger.error(f"Error loading role management page: {e}", exc_info=True)
+        flash('An unexpected error occurred while loading the roles page.', 'danger')
+        return redirect(url_for('views.index'))
 
 # --- System Diagnostic Routes ---
 

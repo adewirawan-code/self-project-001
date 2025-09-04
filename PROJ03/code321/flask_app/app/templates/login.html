@@ -1,73 +1,47 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{ title }}</title>
-</head>
-<body>
-    <h1>Sign In</h1>
-   <!-- OLD UI  	 
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}
-        <ul>
-        {% for message in messages %}
-          <li><strong>{{ message }}</strong></li>
-        {% endfor %}
-        </ul>
-      {% endif %}
-    {% endwith %}
-
-    <form method="POST" action="{{ url_for('views.login') }}">
-        <p>
-            <label for="username">User Name:</label><br>
-            <input type="text" id="username" name="txtUserName" required>
-        </p>
-        <p>
-            <label for="password">Password:</label><br>
-            <input type="password" id="password" name="txtPassword" required>
-        </p>
-        <p><input type="submit" value="Sign In"></p>
-    </form>
-    <p>New User? <a href="#">Register</a> (Not implemented yet)</p> 
-    -->
-
-	{% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block title %}Login - Admin Dashboard{% endblock %}
 
-{% block content %}
+{% block extra_css %}
+    <link href="{{ url_for('static', filename='css/login.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block body_class %}login-page{% endblock %}
+
+{% block body %}
 <div class="row justify-content-center min-vh-100 align-items-center">
-    <div class="col-md-4 col-lg-4">
-        <div class="card shadow-lg border-0 rounded-3">
+    <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
+        <div class="card login-card border-0 rounded-3">
             <div class="card-body p-5">
                 <!-- Header -->
                 <div class="text-center mb-4">
                     <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" 
                          style="width: 60px; height: 60px;">
-                        <i class="fas fa-lock text-white fs-4"></i>
+                        <i class="fas fa-shield-alt text-white fs-4"></i>
                     </div>
-                    <h3 class="mt-3 fw-bold text-dark">Welcome Back</h3>
-                    <p class="text-muted">Sign in to your account</p>
+                    <h3 class="mt-3 login-title">Welcome Back</h3>
+                    <p class="text-muted">Sign in to access the dashboard</p>
                 </div>
 
                 <!-- Flash Messages -->
-                {% with messages = get_flashed_messages() %}
+                {% with messages = get_flashed_messages(with_categories=true) %}
                     {% if messages %}
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {% for message in messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show" role="alert">
                                 <small>{{ message }}</small>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                             {% endfor %}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
                     {% endif %}
                 {% endwith %}
 
                 <!-- Login Form -->
                 <form method="POST" action="{{ url_for('views.login') }}">
                     <div class="mb-3">
-                        <label for="username" class="form-label small text-uppercase fw-bold text-muted">Username</label>
+                        <label for="username" class="form-label small text-uppercase fw-bold">Username</label>
                         <div class="input-group">
                             <span class="input-group-text bg-transparent border-end-0">
-                                <i class="fas fa-user text-muted"></i>
+                                <i class="fas fa-user"></i>
                             </span>
                             <input type="text" class="form-control border-start-0 ps-2" 
                                    id="username" name="txtUserName" 
@@ -76,10 +50,10 @@
                     </div>
 
                     <div class="mb-4">
-                        <label for="password" class="form-label small text-uppercase fw-bold text-muted">Password</label>
+                        <label for="password" class="form-label small text-uppercase fw-bold">Password</label>
                         <div class="input-group">
                             <span class="input-group-text bg-transparent border-end-0">
-                                <i class="fas fa-lock text-muted"></i>
+                                <i class="fas fa-lock"></i>
                             </span>
                             <input type="password" class="form-control border-start-0 ps-2" 
                                    id="password" name="txtPassword" 
@@ -87,22 +61,12 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-2">
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-2">
                         <i class="fas fa-sign-in-alt me-2"></i>Sign In
                     </button>
                 </form>
-
-                <!-- Footer -->
-                <div class="text-center mt-4">
-                    <p class="small text-muted">
-                        <i class="fas fa-shield-alt me-1 text-primary"></i>
-                        Secure login with modern encryption
-                    </p>
-                </div>
             </div>
         </div>
     </div>
 </div>
 {% endblock %}
-</body>
-</html>

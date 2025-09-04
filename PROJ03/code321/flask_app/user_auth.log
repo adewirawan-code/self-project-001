@@ -2509,3 +2509,266 @@ sqlalchemy.exc.PendingRollbackError: This Session's transaction has been rolled 
 2025-09-03 17:19:22,490 INFO werkzeug: 192.168.0.100 - - [03/Sep/2025 17:19:22] "GET /login HTTP/1.1" 200 -
 2025-09-03 17:19:22,541 INFO werkzeug: 192.168.0.100 - - [03/Sep/2025 17:19:22] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
 2025-09-03 17:19:22,552 INFO werkzeug: 192.168.0.100 - - [03/Sep/2025 17:19:22] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 13:57:48,241 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-04 13:57:48,244 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-04 13:57:48,246 INFO werkzeug:  * Restarting with stat
+2025-09-04 13:57:54,120 WARNING werkzeug:  * Debugger is active!
+2025-09-04 13:57:54,320 INFO werkzeug:  * Debugger PIN: 103-244-136
+2025-09-04 13:59:28,484 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:28] "[32mGET / HTTP/1.1[0m" 302 -
+2025-09-04 13:59:28,514 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:28] "GET /login?next=/ HTTP/1.1" 200 -
+2025-09-04 13:59:28,676 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:28] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 13:59:28,683 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:28] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 13:59:29,100 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:29] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-04 13:59:41,406 DEBUG user.auth: check_password called for username: ade
+2025-09-04 13:59:41,406 DEBUG user.auth: Plain password: ade123
+2025-09-04 13:59:41,406 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-04 13:59:41,749 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:41] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 13:59:41,902 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:41] "GET /index HTTP/1.1" 200 -
+2025-09-04 13:59:41,988 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:41] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 13:59:42,002 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:42] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 13:59:41,994 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:41] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 13:59:42,016 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:42] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 13:59:46,964 INFO app.routes.admin: User 'ade' accessed user management. Found 11 users.
+2025-09-04 13:59:47,013 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:47] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 13:59:47,052 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:47] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 13:59:47,056 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:47] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 13:59:47,067 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 13:59:47] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:00:19,260 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:19] "[32mPOST /admin/users/delete/10 HTTP/1.1[0m" 302 -
+2025-09-04 14:00:19,272 INFO app.routes.admin: User 'ade' accessed user management. Found 11 users.
+2025-09-04 14:00:19,329 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:19] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:00:19,374 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:19] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:00:19,378 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:19] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:00:19,388 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:19] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:00:26,806 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:26] "[32mPOST /admin/users/delete/10 HTTP/1.1[0m" 302 -
+2025-09-04 14:00:26,816 INFO app.routes.admin: User 'ade' accessed user management. Found 10 users.
+2025-09-04 14:00:26,856 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:26] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:00:26,898 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:00:26,905 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:26] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:00:26,912 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:00:26] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:27:48,453 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:48] "[33mGET /admin/roles HTTP/1.1[0m" 404 -
+2025-09-04 14:27:52,551 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:52] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:27:52,589 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:52] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:27:52,600 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:52] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:27:52,603 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:52] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:27:52,594 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:27:52] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:37:07,059 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/app/routes/admin.py', reloading
+2025-09-04 14:37:08,048 INFO werkzeug:  * Restarting with stat
+2025-09-04 14:37:09,659 WARNING werkzeug:  * Debugger is active!
+2025-09-04 14:37:09,662 INFO werkzeug:  * Debugger PIN: 103-244-136
+2025-09-04 14:40:27,870 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:40:27] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:40:27,938 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:40:27] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:40:27,949 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:40:27] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:40:27,964 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:40:27] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:41:26,609 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:41:26] "[32mPOST /admin/roles HTTP/1.1[0m" 302 -
+2025-09-04 14:41:26,631 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:41:26] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:41:26,684 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:41:26] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:41:26,690 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:41:26] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:41:26,700 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:41:26] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:13,951 INFO app.routes.admin: User 'ade' accessed user management. Found 10 users.
+2025-09-04 14:43:13,984 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:13] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:43:14,040 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:14] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:14,053 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:14] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:14,046 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:14] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:22,509 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:22] "GET /admin/edit_user/12 HTTP/1.1" 200 -
+2025-09-04 14:43:22,557 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:22] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:22,563 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:22] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:27,140 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:27] "[32mPOST /admin/edit_user/12 HTTP/1.1[0m" 302 -
+2025-09-04 14:43:27,152 INFO app.routes.admin: User 'ade' accessed user management. Found 10 users.
+2025-09-04 14:43:27,185 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:27] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:43:27,232 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:27] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:27,235 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:27] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:27,249 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:27] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:29,310 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:29] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:43:29,322 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:29] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:43:29,363 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:29] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:29,365 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:29] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:35,432 DEBUG user.auth: check_password called for username: cek
+2025-09-04 14:43:35,433 DEBUG user.auth: Plain password: cek123
+2025-09-04 14:43:35,433 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$FtouXV544FtofpAf$bfe916bd068af4d748220336453f99bcfb2e417d4eaca0e834c178d8d716cf67
+2025-09-04 14:43:35,694 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 14:43:35,718 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:43:35,768 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:35,780 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:35,794 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:43:35,803 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:35] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:38,914 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:38] "GET / HTTP/1.1" 200 -
+2025-09-04 14:43:38,961 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:38] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:38,966 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:38] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:38,974 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:38] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:38,976 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:38] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:43:44,375 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:44] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:43:44,382 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:44] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:43:44,419 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:44,421 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:44] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:49,690 DEBUG user.auth: check_password called for username: ade
+2025-09-04 14:43:49,693 DEBUG user.auth: Plain password: ade123
+2025-09-04 14:43:49,693 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-04 14:43:50,349 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 14:43:50,408 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:43:50,479 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:50,485 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:50,490 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:43:50,505 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:50] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:55,762 INFO app.routes.admin: User 'ade' accessed user management. Found 10 users.
+2025-09-04 14:43:55,796 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:55] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:43:55,841 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:55] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:55,843 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:55] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:55,854 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:55] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:43:59,832 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:59] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:43:59,877 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:59] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:43:59,879 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:59] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:43:59,887 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:43:59] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:16,626 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:16] "[32mPOST /admin/roles HTTP/1.1[0m" 302 -
+2025-09-04 14:44:16,664 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:16] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:44:16,697 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:16] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:16,701 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:16] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:16,712 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:16] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:22,690 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:22] "[32mPOST /admin/roles HTTP/1.1[0m" 302 -
+2025-09-04 14:44:22,716 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:22] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:44:22,751 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:22] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:22,753 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:22] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:22,761 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:22] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:29,872 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:29] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:44:29,879 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:29] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:44:29,918 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:29] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:29,922 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:29] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:34,022 DEBUG user.auth: check_password called for username: cek
+2025-09-04 14:44:34,023 DEBUG user.auth: Plain password: cek123
+2025-09-04 14:44:34,023 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$FtouXV544FtofpAf$bfe916bd068af4d748220336453f99bcfb2e417d4eaca0e834c178d8d716cf67
+2025-09-04 14:44:34,279 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 14:44:34,305 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:44:34,359 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:34,363 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:34,371 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:34,374 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:34] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:44:42,009 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:42] "GET / HTTP/1.1" 200 -
+2025-09-04 14:44:42,046 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:42] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:42,050 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:42] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:42,061 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:42] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:44:42,063 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:42] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:44,134 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:44] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:44:44,141 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:44] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:44:44,180 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:44,182 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:44] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:47,904 DEBUG user.auth: check_password called for username: ade
+2025-09-04 14:44:47,904 DEBUG user.auth: Plain password: ade123
+2025-09-04 14:44:47,904 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-04 14:44:48,174 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 14:44:48,202 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:44:48,253 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:48,261 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:44:48,257 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:48,275 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:48] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:44:54,571 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:54] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:44:54,615 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:54] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:44:54,619 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:54] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:44:54,626 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:44:54] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:45:05,788 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:05] "[32mPOST /admin/roles HTTP/1.1[0m" 302 -
+2025-09-04 14:45:05,821 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:05] "GET /admin/roles HTTP/1.1" 200 -
+2025-09-04 14:45:05,853 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:05] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:45:05,856 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:05] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:45:05,865 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:05] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:45:08,396 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:08] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:45:08,405 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:08] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:45:08,446 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:08] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:45:08,447 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:08] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:45:13,213 DEBUG user.auth: check_password called for username: cek
+2025-09-04 14:45:13,214 DEBUG user.auth: Plain password: cek123
+2025-09-04 14:45:13,214 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$FtouXV544FtofpAf$bfe916bd068af4d748220336453f99bcfb2e417d4eaca0e834c178d8d716cf67
+2025-09-04 14:45:13,479 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 14:45:13,498 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "GET /index HTTP/1.1" 200 -
+2025-09-04 14:45:13,547 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:45:13,549 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:45:13,561 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:45:13,565 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:13] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 14:45:18,009 INFO app.routes.admin: User 'cek' accessed user management. Found 10 users.
+2025-09-04 14:45:18,043 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:18] "GET /admin/users HTTP/1.1" 200 -
+2025-09-04 14:45:18,100 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:18] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:45:18,103 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:18] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 14:45:18,120 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:45:18] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:56:44,934 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:56:44] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 14:56:44,940 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:56:44] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:56:44,994 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:56:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:56:44,999 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:56:44] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 14:58:58,691 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:58:58] "GET /login HTTP/1.1" 200 -
+2025-09-04 14:58:58,740 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:58:58] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 14:58:58,743 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 14:58:58] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 15:15:47,487 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:15:47] "GET /login HTTP/1.1" 200 -
+2025-09-04 15:15:47,549 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:15:47] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 15:15:47,554 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:15:47] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 15:15:47,558 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:15:47] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 15:15:47,615 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:15:47] "GET /static/img/login-bg.jpg HTTP/1.1" 200 -
+2025-09-04 15:16:10,309 DEBUG user.auth: check_password called for username: ade
+2025-09-04 15:16:10,313 DEBUG user.auth: Plain password: ade123
+2025-09-04 15:16:10,314 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$AV5wOa0jwSObERno$bd757485001af8227047bf0e706b9356df519d4b293bfe6d8fae7f409bb370a8
+2025-09-04 15:16:10,938 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:10] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 15:16:10,998 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:10] "GET /index HTTP/1.1" 200 -
+2025-09-04 15:16:11,068 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:11] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 15:16:11,086 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:11] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-04 15:16:11,079 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:11] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-04 15:16:11,097 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:11] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 15:16:55,453 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-09-04 15:16:55,470 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "GET /login HTTP/1.1" 200 -
+2025-09-04 15:16:55,561 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-04 15:16:55,563 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 15:16:55,568 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 15:16:55,605 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:16:55] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 15:17:05,646 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:17:05] "GET /login HTTP/1.1" 200 -
+2025-09-04 15:17:05,694 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:17:05] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 15:17:05,698 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:17:05] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-04 15:17:05,699 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:17:05] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 15:17:05,731 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 15:17:05] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:37:41,599 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:41] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:37:41,649 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:41] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:37:41,651 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:41] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:37:41,653 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:41] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:37:41,687 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:41] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:37:57,482 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:57] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:37:57,508 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:57] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:37:57,511 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:57] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-04 16:37:57,515 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:57] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:37:57,533 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:37:57] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:38:45,614 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:45] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:38:45,666 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:45] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:38:45,677 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:45] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:38:45,673 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:45] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:38:45,719 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:45] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:38:56,871 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:56] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:38:56,917 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:56] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:38:56,921 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:56] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:38:56,921 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:56] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:38:56,955 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:38:56] "[33mGET /static/img/logn-bg.jpg HTTP/1.1[0m" 404 -
+2025-09-04 16:39:06,036 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:06] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:39:06,068 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:06] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:39:06,069 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:06] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:39:06,072 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:06] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:39:06,100 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:06] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:39:30,846 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:30] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:39:30,876 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:30] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:39:30,879 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:30] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:39:30,881 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:30] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:39:30,909 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:30] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:39:44,247 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:44] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:39:44,271 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:39:44,272 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:44] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:39:44,278 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:44] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:39:44,299 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:39:44] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:40:25,627 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:25] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:40:25,664 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:25] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:40:25,667 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:25] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:40:25,676 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:25] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:40:25,698 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:25] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:40:43,355 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:43] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:40:43,394 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:43] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:40:43,396 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:43] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:40:43,397 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:43] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:40:43,427 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:40:43] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-04 16:51:04,359 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-04 16:51:04,373 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "GET /login HTTP/1.1" 200 -
+2025-09-04 16:51:04,421 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "GET /static/css/login.css HTTP/1.1" 200 -
+2025-09-04 16:51:04,425 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-04 16:51:04,427 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-04 16:51:04,470 INFO werkzeug: 192.168.0.100 - - [04/Sep/2025 16:51:04] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
