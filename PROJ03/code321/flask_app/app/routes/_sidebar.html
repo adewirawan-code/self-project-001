@@ -33,11 +33,6 @@
                             <ul class="nav nav-treeview">
                                 {% for child in item.children %}
                                     <li class="nav-item">
-                                        {# 
-                                           Correctly generate URL. The menu_url should store the endpoint name.
-                                           For example: 'admin.user_management' or 'application.user_profile'.
-                                           The root dashboard is a special case, so we handle it.
-                                        #}
                                         {% set child_url = url_for(child.menu_url) if child.menu_url != '/' else url_for('views.index') %}
                                         <a href="{{ child_url }}" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
