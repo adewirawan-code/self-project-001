@@ -11,7 +11,7 @@ from flask_login import login_required, current_user
 from app import db
 from app.models.user import User
 from app.models.role import Role
-#from app.models.role import Permission
+from app.models.role import Permission
 from app.models.audit_log import AuditLog
 from app.forms.user_edit_form import UserEditForm
 import logging
