@@ -17,12 +17,8 @@
     
     {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-light">
-<body class="bg-light> {% block body_class %}{% endblock %}">
+<body class="bg-light {% block body_class %}{% endblock %}">
     {% block body %}
-    <div class="container-fluid">
-        {% block content %}{% endblock %}
-    </div>
     {% endblock %}
 
     <!-- Bootstrap & jQuery -->
@@ -34,18 +30,5 @@
     
     {% block extra_js %}{% endblock %}
     
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-        {% for category, message in messages %}
-            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-        {% endfor %}
-    {% endif %}
-    {% endwith %}
 </body>
 </html>
