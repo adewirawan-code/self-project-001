@@ -33,7 +33,6 @@
                             </div>
                             {% endfor %}
                     {% endif %}
-                {% endwith %}
 
                 <!-- Login Form -->
                 <form method="POST" action="{{ url_for('views.login') }}">
@@ -65,6 +64,7 @@
                         <i class="fas fa-sign-in-alt me-2"></i>Sign In
                     </button>
                 </form>
+                {% endwith %}
             </div>
         </div>
     </div>
