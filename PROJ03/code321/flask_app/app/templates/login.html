@@ -36,7 +36,7 @@
                 {% endwith %}
 
                 <!-- Login Form -->
-                <form method="POST" action="{{ url_for('admin.login') }}">
+                <form method="POST" action="{{ url_for('views.login') }}">
                     <div class="mb-3">
                         <label for="username" class="form-label small text-uppercase fw-bold">Username</label>
                         <div class="input-group">
@@ -44,7 +44,7 @@
                                 <i class="fas fa-user"></i>
                             </span>
                             <input type="text" class="form-control border-start-0 ps-2" 
-                                   id="username" name="username" 
+                                   id="username" name="txtUserName" 
                                    placeholder="Enter your username" required>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                                 <i class="fas fa-lock"></i>
                             </span>
                             <input type="password" class="form-control border-start-0 ps-2" 
-                                   id="password" name="password" 
+                                   id="password" name="txtPassword" 
                                    placeholder="Enter your password" required>
                         </div>
                     </div>
