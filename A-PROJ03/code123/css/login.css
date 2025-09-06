@@ -1,0 +1,44 @@
+.style1 {
+	font-size: 36px;
+	font-weight: bold;
+	font-family: Calibri;
+}
+.textBox {
+	border-style: solid;
+	border-width: thin;
+	font-size : 12px;
+	font-family: Calibri;
+}
+.images {
+	background-image: url(/img/avatar650258_1.gif);
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+.label {
+	font-size : 12px;
+	font-family: Calibri;
+}
+.error_label {
+	font-size : 12px;
+	font-family: Calibri;
+	color: #DD042B;
+	background-color:#000000;
+}
+.button {
+	border-style: solid;
+	border-width: 1px;
+	border-color: #DD042B;
+	font-family: Calibri;
+	font-size: 18px;
+	color: white;
+	background-color:#0077B0;
+}
+.loginLabel {
+	background-color:#0077B0;
+}
+.formBorder {
+	border-color:#000000;
+	border-width:1px;
+}
+
+
