@@ -1518,6 +1518,7 @@
 2025-09-02 16:57:40,863 INFO werkzeug: 192.168.0.100 - - [02/Sep/2025 16:57:40] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
 2025-09-02 16:57:40,863 INFO werkzeug: 192.168.0.100 - - [02/Sep/2025 16:57:40] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
 2025-09-02 16:57:40,872 INFO werkzeug: 192.168.0.100 - - [02/Sep/2025 16:57:40] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+<<<<<<< HEAD
 2025-09-03 13:59:13,090 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
  * Running on all addresses (0.0.0.0)
  * Running on http://127.0.0.1:5001
@@ -3696,3 +3697,29 @@ sqlalchemy.exc.PendingRollbackError: This Session's transaction has been rolled 
 2025-09-05 20:49:44,968 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 20:49:44] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
 2025-09-05 20:49:44,969 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 20:49:44] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
 2025-09-05 20:49:44,998 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 20:49:44] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+=======
+>>>>>>> parent of 98dedb2 (add, edit, and delete now fixed)
+2025-09-05 21:08:11,532 WARNING werkzeug:  * Debugger is active!
+2025-09-05 21:08:11,533 INFO werkzeug:  * Debugger PIN: 110-574-282
+2025-09-05 21:12:56,097 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-05 21:12:56,097 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-05 21:12:56,098 INFO werkzeug:  * Restarting with stat
+2025-09-05 21:12:56,820 WARNING werkzeug:  * Debugger is active!
+2025-09-05 21:12:56,820 INFO werkzeug:  * Debugger PIN: 300-410-643
+2025-09-05 21:13:02,947 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:02] "GET /login?next=/logout HTTP/1.1" 200 -
+2025-09-05 21:13:03,019 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:03] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-05 21:13:03,027 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:03] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-05 21:13:03,029 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:03] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-05 21:13:03,105 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:03] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-05 21:13:04,209 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:04] "GET /login?next=/logout HTTP/1.1" 200 -
+2025-09-05 21:13:04,284 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:04] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-05 21:13:04,285 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:04] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-05 21:13:04,285 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:04] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-05 21:13:04,350 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:04] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-05 21:13:05,029 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:05] "GET /login?next=/logout HTTP/1.1" 200 -
+2025-09-05 21:13:05,126 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:05] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-05 21:13:05,127 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:05] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-05 21:13:05,127 INFO werkzeug: 192.168.0.11 - - [05/Sep/2025 21:13:05] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
