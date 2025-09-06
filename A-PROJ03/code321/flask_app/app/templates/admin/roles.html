@@ -1,0 +1,68 @@
+{% extends "admin/layout.html" %}
+
+{% block admin_title %}Roles & Permissions Management{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Assign Permissions to Roles</h5>
+    </div>
+    <div class="card-body">
+        <p class="card-text">
+            Use this panel to control what each role can do. Changes are saved per role when you click the "Update" button for that row.
+            Only the <strong>Super Administrator</strong> role can access this page.
+        </p>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover" style="vertical-align: middle;">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" class="text-center" style="width: 15%;">Role</th>
+                    <th scope="col" class="text-center">Permissions</th>
+                    <th scope="col" class="text-center" style="width: 10%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for role in roles %}
+                <tr>
+                    <form method="POST" action="{{ url_for('admin.manage_roles') }}">
+                        <input type="hidden" name="role_id" value="{{ role.role_id }}">
+                        
+                        <td class="fw-bold text-center">
+                            {{ role.role_name }}
+                            <p class="text-muted small mb-0">{{ role.role_description }}</p>
+                        </td>
+                        
+                        <td>
+                            {% set assigned_permissions = role.permissions | map(attribute='permission_id') | list %}
+                            {% for category, permissions in permissions_by_category.items() %}
+                                <div class="mb-3">
+                                    <strong class="d-block border-bottom pb-1 mb-2">{{ category }}</strong>
+                                    <div class="row">
+                                        {% for p in permissions %}
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="permissions_{{ role.role_id }}" value="{{ p.permission_id }}" id="perm_{{ role.role_id }}_{{ p.permission_id }}"
+                                                    {% if p.permission_id in assigned_permissions %}checked{% endif %}
+                                                    {% if role.role_name == 'Super Administrator' %}disabled{% endif %}>
+                                                <label class="form-check-label" for="perm_{{ role.role_id }}_{{ p.permission_id }}">
+                                                    {{ p.permission_name | replace('_', ' ') | title }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </td>
+                        <td class="text-center">
+                            <button type="submit" class="btn btn-primary btn-sm" {% if role.role_name == 'Super Administrator' %}disabled title="Super Admin permissions cannot be changed."{% endif %}>Update</button>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
