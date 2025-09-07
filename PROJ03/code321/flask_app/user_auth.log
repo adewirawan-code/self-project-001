@@ -1,0 +1,29 @@
+2025-09-07 12:40:50,581 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.180:5001
+2025-09-07 12:40:50,582 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2025-09-07 12:40:50,583 INFO werkzeug:  * Restarting with stat
+2025-09-07 12:40:51,210 WARNING werkzeug:  * Debugger is active!
+2025-09-07 12:40:51,338 INFO werkzeug:  * Debugger PIN: 103-244-136
+2025-09-07 12:41:21,749 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:21] "GET /login HTTP/1.1" 200 -
+2025-09-07 12:41:21,849 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:21] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-07 12:41:21,854 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:21] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-07 12:41:21,855 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:21] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2025-09-07 12:41:21,919 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:21] "[36mGET /static/img/login-bg.jpg HTTP/1.1[0m" 304 -
+2025-09-07 12:41:29,404 DEBUG user.auth: check_password called for username: ade
+2025-09-07 12:41:29,404 DEBUG user.auth: Plain password: ade123
+2025-09-07 12:41:29,404 DEBUG user.auth: Stored password_hash: pbkdf2:sha256:600000$dvUYwF5mTQk4cw4e$fe5d8d427f7be698aee3ebffee1ab87f032b57f47a8bf78335cf6318ce9813c2
+2025-09-07 12:41:30,201 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:30] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-09-07 12:41:30,416 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:30] "GET /index HTTP/1.1" 200 -
+2025-09-07 12:41:30,503 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:30] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-07 12:41:30,505 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:41:30] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-07 12:45:47,505 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:47] "GET /index HTTP/1.1" 200 -
+2025-09-07 12:45:47,576 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:47] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+2025-09-07 12:45:47,586 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:47] "[36mGET /static/img/avatar-placeholder.png HTTP/1.1[0m" 304 -
+2025-09-07 12:45:47,590 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:47] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2025-09-07 12:45:47,612 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:47] "[33mGET /static/js/main.js HTTP/1.1[0m" 404 -
+2025-09-07 12:45:57,931 INFO werkzeug: 192.168.0.11 - - [07/Sep/2025 12:45:57] "[33mGET /admin.user_management HTTP/1.1[0m" 404 -
+2025-09-07 12:48:38,584 INFO werkzeug:  * Detected change in '/home/user/Documents/ade.wirawan-project/PROJ03/code321/flask_app/run.py', reloading
+2025-09-07 12:48:38,803 INFO werkzeug:  * Restarting with stat
+2025-09-07 12:49:11,270 INFO werkzeug:  * Restarting with stat
