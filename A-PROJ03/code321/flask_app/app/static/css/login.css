@@ -1,0 +1,44 @@
+/* Custom styles for the login page */
+
+body.login-page {
+    /* Use the specified background image */
+    background-image: url("../img/login-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+
+.login-card {
+    background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent dark background */
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Enhanced shadow for depth */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-title {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: white !important;
+}
+
+.login-card .form-label,
+.login-card .text-muted {
+    color: #ccc !important; /* Lighter text for better contrast */
+}
+
+.login-card .form-control {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.login-card .form-control::placeholder {
+    color: #bbb;
+}
+
+.login-card .input-group-text {
+    background-color: transparent !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}

@@ -1,0 +1,11 @@
+# Update requirements.txt to use PyMySQL
+Flask==2.3.3
+Werkzeug==2.3.7
+Flask-Login==0.6.2
+Flask-SQLAlchemy==3.0.5
+PyMySQL==1.1.0
+python-dotenv==1.0.0
+bcrypt==4.0.1
+cryptography==41.0.7
+Blueprint==3.4.2
+flask_wtf==1.2.2

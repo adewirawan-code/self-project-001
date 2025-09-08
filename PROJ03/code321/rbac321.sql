@@ -56,7 +56,8 @@ INSERT INTO roles (role_name, role_description, is_default) VALUES
 ('Super Administrator', 'Has full access to all system features', FALSE),
 ('Administrator', 'Can manage users and content', FALSE),
 ('Moderator', 'Can moderate content and manage basic user functions', FALSE),
-('User', 'Regular user with basic access', TRUE)
+('User', 'Regular user with basic access', TRUE),
+('Application User', 'Can access specific application features like profile and reporting', FALSE)
 ON DUPLICATE KEY UPDATE role_description=VALUES(role_description);
 
 -- 7. Insert common permissions
@@ -70,7 +71,10 @@ INSERT INTO permissions (permission_name, permission_description, category) VALU
 ('content_edit', 'Edit content', 'Content Management'),
 ('content_delete', 'Delete content', 'Content Management'),
 ('system_settings', 'Manage system settings', 'System'),
-('view_reports', 'View system reports', 'Reports')
+('view_reports', 'View system reports', 'Reports'),
+('access_application_menu', 'Can see the Application menu', 'Application'),
+('view_user_profile', 'Can view their own user profile page', 'Application'),
+('view_application_reports', 'Can view the application-specific reporting page', 'Application')
 ON DUPLICATE KEY UPDATE permission_description=VALUES(permission_description);
 
 -- 8. Assign permissions to Super Administrator role
@@ -80,6 +84,14 @@ FROM roles r, permissions p
 WHERE r.role_name = 'Super Administrator'
 ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
 
+-- 8b. Assign permissions to the new Application User role
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.role_id, p.permission_id
+FROM roles r
+JOIN permissions p ON p.permission_name IN ('access_application_menu', 'view_user_profile', 'view_application_reports')
+WHERE r.role_name = 'Application User'
+ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
+
 -- 9. Insert menu items
 INSERT INTO menu_items (menu_name, menu_url, menu_icon, parent_id, display_order, permission_required) VALUES
 ('Dashboard', '/', 'fas fa-home', 0, 1, NULL),
@@ -87,7 +99,10 @@ INSERT INTO menu_items (menu_name, menu_url, menu_icon, parent_id, display_order
 ('All Users', '/admin/users', 'fas fa-list', 2, 1, 'user_read'),
 ('Add User', '/admin/users/add', 'fas fa-plus', 2, 2, 'user_create'),
 ('Roles & Permissions', '/admin/roles', 'fas fa-shield-alt', 2, 3, 'user_manage_roles'),
-('Content', '#', 'fas fa-file', 0, 3, 'content_read'),
-('Reports', '#', 'fas fa-chart-bar', 0, 4, 'view_reports'),
-('System', '#', 'fas fa-cog', 0, 5, 'system_settings')
+('Application', '#', 'fas fa-window-restore', 0, 3, 'access_application_menu'),
+('User Profile', '/app/profile', 'fas fa-user-circle', 6, 1, 'view_user_profile'),
+('Reporting', '/app/reports', 'fas fa-chart-pie', 6, 2, 'view_application_reports'),
+('Content', '#', 'fas fa-file', 0, 4, 'content_read'),
+('Reports', '#', 'fas fa-chart-bar', 0, 5, 'view_reports'),
+('System', '#', 'fas fa-cog', 0, 6, 'system_settings')
 ON DUPLICATE KEY UPDATE menu_url=VALUES(menu_url);

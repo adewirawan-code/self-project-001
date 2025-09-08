@@ -1,0 +1,14 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-semibold">{% block admin_title %}{% endblock %}</h4>
+    {% block admin_actions %}{% endblock %}
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% block admin_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}
