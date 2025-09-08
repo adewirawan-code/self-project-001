@@ -1,0 +1,55 @@
+<div class="sidebar-container">
+    <div class="sidebar-logo">
+        Raising Star
+    </div>
+    <ul class="sidebar-navigation">
+        <li class="header">Navigation</li>
+        
+        {# Define a recursive macro to render menu items and their children #}
+        {% macro render_menu_item(item, menu_items) %}
+            {% set children = menu_items|selectattr('parent_id', 'equalto', item.menu_id)|list %}
+            <li class="{{ 'has-submenu' if children }}">
+                <a href="{{ item.menu_url if item.menu_url != '#' else '#' }}">
+                    <i class="{{ item.menu_icon }}"></i> {{ item.menu_name }}
+                    {% if children %}<i class="fas fa-angle-down arrow"></i>{% endif %}
+                </a>
+                {% if children %}
+                    <ul class="submenu">
+                        {% for child in children %}
+                            {{ render_menu_item(child, menu_items) }} {# Recurse for grandchildren etc. #}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </li>
+        {% endmacro %}
+
+        {# Render top-level menu items (parent_id = 0) #}
+        {% for item in menu_items|selectattr('parent_id', 'equalto', 0)|sort(attribute='display_order') %}
+            {{ render_menu_item(item, menu_items) }}
+        {% endfor %}
+    </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Logic to handle submenu toggling
+    document.querySelectorAll('.sidebar-navigation .has-submenu > a').forEach(function(element) {
+        element.addEventListener('click', function(e) {
+            // Prevent navigation for '#' links
+            if (this.getAttribute('href') === '#') {
+                e.preventDefault();
+            }
+            
+            let parentLi = this.parentElement;
+            parentLi.classList.toggle('open');
+            
+            // Optional: Close other open submenus
+            document.querySelectorAll('.sidebar-navigation .has-submenu.open').forEach(function(openMenu) {
+                if (openMenu !== parentLi) {
+                    openMenu.classList.remove('open');
+                }
+            });
+        });
+    });
+});
+</script>
