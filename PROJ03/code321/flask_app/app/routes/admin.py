@@ -338,36 +338,46 @@ def delete_user(user_id):
         logger.warning(f"Permission Denied: User '{current_user.username}' attempted to delete user ID {user_id}.")
         abort(403)
     
+    # Prevent a user from deleting themselves
+    if user_id == current_user.userid:
+        logger.warning(f"Action Blocked: User '{current_user.username}' attempted to delete their own account.")
+        flash('You cannot delete your own account.', 'danger')
+        return redirect(url_for('admin.user_management'))
     try:
         user = User.query.get_or_404(user_id)
         
-        # Log the deletion action BEFORE committing the change.
-        log_audit_trail(
-            user_id=current_user.userid,
-            action='DELETE',
-            table_name='tUser',
-            record_id=user.userid,
-            old_values={
-                'username': user.username,
-                'email': user.email,
-                'first_name': user.first_name,
-                'last_name': user.last_name,
-                'roleid': user.roleid
-            },
-            new_values=None
-        )
-        
-        # Perform a "soft delete" by deactivating the user. This is the recommended
-        # approach as it preserves user history and data integrity.
-        user.is_active = False
-        db.session.commit()
-        
-        # A "hard delete" would permanently remove the record. Use with extreme caution
-        # as it can lead to data loss and broken foreign key relationships.
-        # db.session.delete(user)
-        # db.session.commit()
-        
-        flash('User deleted successfully!', 'success')
+        if user.is_active:
+            # --- SOFT DELETE (DEACTIVATE) ---
+            # If the user is active, the first click deactivates them.
+            user.is_active = False
+            log_audit_trail(
+                user_id=current_user.userid,
+                action='DEACTIVATE',
+                table_name='tUser',
+                record_id=user.userid,
+                old_values={'is_active': True},
+                new_values={'is_active': False}
+            )
+            db.session.commit()
+            flash(f"User '{user.username}' has been deactivated.", 'success')
+        else:
+            # --- HARD DELETE (PERMANENTLY REMOVE) ---
+            # If the user is already inactive, the second click deletes them permanently.
+            log_audit_trail(
+                user_id=current_user.userid,
+                action='HARD_DELETE',
+                table_name='tUser',
+                record_id=user.userid,
+                old_values={
+                    'username': user.username,
+                    'email': user.email,
+                    'is_active': user.is_active
+                },
+                new_values=None
+            )
+            db.session.delete(user)
+            db.session.commit()
+            flash(f"User '{user.username}' has been permanently deleted.", 'success')
         
     except Exception as e:
         # Roll back in case of error.
