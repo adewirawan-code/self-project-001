@@ -12,41 +12,6 @@ from urllib.parse import urlparse, urljoin
 # Create the main blueprint for views
 bp = Blueprint('views', __name__)
 
-@bp.app_context_processor
-def inject_user_menu():
-    """
-    Injects the user-specific menu into the template context.
-    This runs for every request, making 'user_menu' available in all templates.
-    """
-    if not current_user.is_authenticated:
-        return {'user_menu': []}
-
-    # 1. Fetch all active menu items, ordered for hierarchy
-    all_menus = MenuItem.query.filter_by(is_active=True).order_by(MenuItem.parent_id, MenuItem.display_order).all()
-
-    # 2. Filter items based on user permissions
-    accessible_menu_ids = set()
-    user_menu_items = []
-    for item in all_menus:
-        if item.permission_required is None or current_user.has_permission(item.permission_required):
-            user_menu_items.append(item)
-            accessible_menu_ids.add(item.menu_id)
-
-    # 3. Build the hierarchical structure
-    menu_tree = []
-    menu_map = {item.menu_id: item for item in user_menu_items}
-
-    for item in user_menu_items:
-        item.children = [] # Add a children attribute
-        if item.parent_id == 0:
-            menu_tree.append(item)
-        elif item.parent_id in menu_map:
-            # Ensure parent is accessible before adding child
-            menu_map[item.parent_id].children.append(item)
-
-    return {'user_menu': menu_tree}
-
-
 def is_safe_url(target):
     """
     Check if a target URL is safe to redirect to.

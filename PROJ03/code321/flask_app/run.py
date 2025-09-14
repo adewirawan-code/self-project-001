@@ -4,7 +4,11 @@ Main entry point for the Raising Star Flask application.
 
 from app import create_app
 import logging
+import os
 from logging_config import AuditLogger
+from logging.handlers import RotatingFileHandler
+
+logger = logging.getLogger(__name__)    # Create a logger instance
 
 # Create the application instance
 app = create_app()

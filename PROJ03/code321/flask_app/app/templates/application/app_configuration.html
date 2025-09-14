@@ -1,0 +1,85 @@
+{% extends "application/layout.html" %}
+
+{% block admin_title %}Application Configuration{% endblock %}
+
+{% block admin_content %}
+<p class="text-muted">Manage your application settings here, such as bank email configuration.</p>
+
+<div class="mt-4">
+    <h5 class="fw-semibold">Email Settings</h5>
+    <hr>
+    <form id="emailConfigForm" method="POST">
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Bank Selection -->
+                <div class="mb-3">
+                    <label for="bankSelection" class="form-label">Bank</label>
+                    <select class="form-select" id="bankSelection" name="bankSelection" required multiple>
+                        <option value="" disabled>Select bank(s)</option>
+                        {% for bank in banks %}
+                        <option value="{{ bank.id }}">{{ bank.name }}</option>
+                        {% else %}
+                        <option value="" disabled>No active banks found</option>
+                        {% endfor %}
+                    </select>
+                    <div class="form-text">Select the bank(s) for which you are configuring email access. (Hold Ctrl/Cmd to select multiple)</div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="mb-3">
+                    <label for="emailAddress" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="emailAddress" name="emailAddress" placeholder="e.g., admin@example.com" required>
+                    <div class="form-text">The email address the application will use to grab the bank transaction and e-statement.</div>
+                </div>
+
+                <!-- Email Password -->
+                <div class="mb-3">
+                    <label for="emailPassword" class="form-label">Email Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="emailPassword" name="emailPassword" placeholder="Enter email password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plug me-2"></i>Connect
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="clearButton">
+                        <i class="fas fa-times me-2"></i>Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#emailPassword');
+    const passwordIcon = document.querySelector('#togglePasswordIcon');
+    const clearButton = document.querySelector('#clearButton');
+    const bankSelect = document.querySelector('#bankSelection');
+    const emailInput = document.querySelector('#emailAddress');
+
+    togglePassword.addEventListener('click', function () {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        passwordIcon.classList.toggle('fa-eye-slash');
+    });
+
+    clearButton.addEventListener('click', function() {
+        // Deselect all options in the multi-select dropdown
+        for (let i = 0; i < bankSelect.options.length; i++) {
+            bankSelect.options[i].selected = false;
+        }
+        emailInput.value = '';
+        password.value = '';
+    });
+});
+</script>
+{% endblock %}

@@ -1,8 +1,0 @@
-2025-09-08 10:04:52,099 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on all addresses (0.0.0.0)
- * Running on http://127.0.0.1:5001
- * Running on http://192.168.0.180:5001
-2025-09-08 10:04:52,100 INFO werkzeug: [33mPress CTRL+C to quit[0m
-2025-09-08 10:04:52,101 INFO werkzeug:  * Restarting with stat
-2025-09-08 10:04:52,617 WARNING werkzeug:  * Debugger is active!
-2025-09-08 10:04:52,699 INFO werkzeug:  * Debugger PIN: 118-518-120
