@@ -21,6 +21,7 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 # Configure logger
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 
 # --- User Management Routes ---
 
@@ -34,6 +35,7 @@ def user_management():
     'user_read' permission. If the user lacks this permission, a 403 Forbidden
     error is triggered.
     """
+    logger.debug(f"User '{current_user.username}' accessed /admin/users") # Debug log
     # Permission Check: Ensure the current user can view the user list.
     # This uses the granular 'user_read' permission, aligning with RBAC best practices.
     if not current_user.has_permission('user_read'):
@@ -112,6 +114,7 @@ def add_user():
     # For GET request, or if POST validation fails, render form with roles
     roles = Role.query.order_by(Role.role_name).all()
     return render_template('admin/add_user.html', roles=roles)
+    logger.debug(f"User '{current_user.username}' accessed add user page.") # Debug log
 
 @admin_bp.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required

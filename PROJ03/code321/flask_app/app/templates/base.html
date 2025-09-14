@@ -19,15 +19,8 @@
 </head>
 <body class="bg-light {% block body_class %}{% endblock %}">
     {% block body %}
-    {# Default layout with sidebar for authenticated pages #}
-    <div class="page-wrapper">
-        {% include '_sidebar.html' %}
-        <div class="content-wrapper">
-            {# Top navigation bar could go here #}
-            <div class="container-fluid p-4">
-                {% block content %}{% endblock %}
-            </div>
-        </div>
+    <div class="container-fluid">
+        {% block content %}{% endblock %}
     </div>
     {% endblock %}
     

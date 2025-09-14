@@ -10,7 +10,7 @@ from logging_config import AuditLogger
 app = create_app()
 
 logging.basicConfig(
-    filename='user_auth.log',   # Log file name (relative to your working directory)
+    filename='/tmp/user_auth.log',   # Log file name (relative to your working directory)
     level=logging.DEBUG,        # Minimum log level
     format='%(asctime)s %(levelname)s %(name)s: %(message)s'
 )
