@@ -22,7 +22,7 @@ application_bp = Blueprint('application', __name__, url_prefix='/app')
 # Configure logger
 logger = logging.getLogger(__name__)
 
-@application_bp.route('/configuration')
+@application_bp.route('/configuration', methods=['GET', 'POST'])
 @login_required
 def app_configuration():
     """
@@ -42,23 +42,28 @@ def app_configuration():
             selected_bank_ids = request.form.getlist('bankSelection')
             email = request.form.get('emailAddress')
             password = request.form.get('emailPassword')
-
+            
             if not all([selected_bank_ids, email, password]):
                 flash('All fields are required.', 'warning')
                 return redirect(url_for('application.app_configuration'))
 
-            encrypted_password = encrypt_password(password)
+            # Use the correct encryption key from your app's configuration.
+            # Ensure your config.py has an ENCRYPTION_KEY variable.
+            # Example: ENCRYPTION_KEY = os.environ.get('ENCRYPTION_KEY') or Fernet.generate_key()
+            key = os.environ.get('ENCRYPTION_KEY').encode()
+            encrypted_password = Fernet(key).encrypt(password.encode())
 
             for bank_id in selected_bank_ids:
                 # Optional: Check if a configuration for this user and bank already exists
                 # and decide whether to update it or prevent duplicates.
                 new_registration = BankRegistered(
-                    user_id=current_user.id,
+                    user_id=current_user.userid,
                     bank_id=int(bank_id),
                     email=email,
-                    password_encrypted=encrypted_password
+                    password=encrypted_password # Use encrypted_password for real encryption
                 )
                 db.session.add(new_registration)
+                print(f"Added registration for bank_id {bank_id} for user {current_user.userid}")
             
             db.session.commit()
             logger.info(f"User '{current_user.username}' successfully registered email config for banks: {selected_bank_ids}.")
