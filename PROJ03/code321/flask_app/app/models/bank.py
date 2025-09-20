@@ -19,7 +19,7 @@ class BankRegistered(db.Model):
     user_id = db.Column('userid', db.Integer, db.ForeignKey('tUser.userid'), nullable=False)
     bank_id = db.Column(db.Integer, db.ForeignKey('bank_available.bank_id'), nullable=False)
     email = db.Column(db.String(100), nullable=False)
-    password_encrypted = db.Column(db.Text, nullable=False)
+    password_encrypted = db.Column('password', db.Text, nullable=False)
     created_at = db.Column('created', db.TIMESTAMP, server_default=db.func.current_timestamp())
     
     # Relationships
