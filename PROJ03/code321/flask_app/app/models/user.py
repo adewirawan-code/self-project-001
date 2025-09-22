@@ -9,8 +9,10 @@ from datetime import datetime
 
 
 # Use the same instance as initialized in your app
-#audit_logger = AuditLogger(enabled=True, log_level='DEBUG', log_folder='logs', max_mb=10)
-class User(UserMixin, db.Model):
+# audit_logger = AuditLogger(enabled=True, log_level='DEBUG', log_folder='/tmp/audit_trail.log', max_mb=10)  
+logger = logging.getLogger("user.auth")
+logger.setLevel(logging.DEBUG)
+class User(UserMixin, db.Model): 
     __tablename__ = 'tUser'
 
     userid = db.Column(db.Integer, primary_key=True)
@@ -55,9 +57,6 @@ class User(UserMixin, db.Model):
         Allow Werkzeug's supported hashes (pbkdf2, bcrypt).
         Deny SHA1 hashes for security.
         """
-        logger = logging.getLogger("user.auth")
-        logger.setLevel(logging.DEBUG)
-
         logger.debug(f"check_password called for username: {self.username}")
         logger.debug(f"Plain password: {password}")
         logger.debug(f"Stored password_hash: {self.password_hash}")
@@ -89,10 +88,11 @@ class User(UserMixin, db.Model):
     # Permission and Menu Handling
     def has_permission(self, permission_name):
         """Check if user has a specific permission"""
+        logger.debug(f"Checking permission '{permission_name}' for user '{self.username}'") # Debug log
         from app.models.role import RolePermission, Permission
         return db.session.query(RolePermission).join(Permission).filter(
             RolePermission.role_id == self.roleid,
-            Permission.permission_name == permission_name
+            Permission.permission_name == permission_name  
         ).count() > 0
 
     def get_accessible_menu(self):
@@ -101,13 +101,12 @@ class User(UserMixin, db.Model):
         # Get all menu items that don't require permission or where user has the required permission
         accessible_menus = []
         main_menus = MenuItem.query.filter_by(parent_id=0, is_active=True).order_by('display_order').all()
-        
+            
         for menu in main_menus:
             if not menu.permission_required or self.has_permission(menu.permission_required):
                 # Get accessible children for this menu
                 children = MenuItem.query.filter_by(parent_id=menu.menu_id, is_active=True).order_by('display_order').all()
                 accessible_children = [child for child in children if not child.permission_required or self.has_permission(child.permission_required)]
-                
                 menu_dict = {
                     'menu_id': menu.menu_id,
                     'menu_name': menu.menu_name,
@@ -116,7 +115,7 @@ class User(UserMixin, db.Model):
                     'children': accessible_children
                 }
                 accessible_menus.append(menu_dict)
-        
+                logger.debug(f"Added menu '{menu.menu_name}' for user '{self.username}'") # Debug log
         return accessible_menus
 
     @classmethod # Query Methods

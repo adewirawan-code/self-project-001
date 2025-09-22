@@ -1,10 +1,14 @@
 import os
 from dotenv import load_dotenv
+from cryptography.fernet import Fernet
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(basedir, '.env'))
 
 class Config:
+    # Load encryption key from environment or generate one.
+    # The key in .env should be a base64-encoded 32-byte key.
+    ENCRYPTION_KEY = os.environ.get('ENCRYPTION_KEY') or Fernet.generate_key().decode('utf-8')
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-key-for-raising-star'
     
     # Database configuration

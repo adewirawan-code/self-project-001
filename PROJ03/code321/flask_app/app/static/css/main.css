@@ -100,3 +100,227 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #a8a8a8;
 }
+
+/* Sidebar Styles */
+#sidebar {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* User Profile */
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.avatar-edit-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.avatar-edit-btn i {
+    font-size: 0.8rem;
+}
+
+/* Sidebar Menu */
+.sidebar-menu {
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    margin-bottom: 0.25rem;
+}
+
+.menu-parent {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.menu-parent:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: #3498db;
+}
+
+.menu-parent.has-children {
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-icon {
+    width: 1.5rem;
+    margin-right: 0.75rem;
+    text-align: center;
+}
+
+.menu-text {
+    flex: 1;
+}
+
+/* Child Menu Styles */
+.menu-children {
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    margin-left: 2.5rem;
+    padding-left: 0.5rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.menu-child-item {
+    margin-bottom: 0.125rem;
+}
+
+.menu-child-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.menu-child-link:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.child-menu-icon {
+    width: 1.25rem;
+    margin-right: 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.child-menu-text {
+    flex: 1;
+}
+
+/* Menu Divider */
+.menu-divider {
+    margin: 1rem 0;
+    opacity: 0.3;
+}
+
+/* Logout Menu Item */
+.menu-logout {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.menu-logout:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545 !important;
+}
+
+/* Main Content */
+.main-content {
+    min-height: 100vh;
+}
+
+.content-header {
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: -1.5rem -1.5rem 1.5rem;
+    padding: 1rem 1.5rem;
+}
+
+.header-actions {
+    gap: 0.5rem;
+}
+
+.last-login {
+    font-size: 0.875rem;
+}
+
+.notification-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Active State Styles */
+.menu-parent.active,
+.menu-child-link.active {
+    background-color: rgba(52, 152, 219, 0.2) !important;
+    border-left-color: #3498db !important;
+    color: #fff !important;
+}
+
+.menu-parent.active {
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 767.98px) {
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        z-index: 1040;
+        transition: left 0.3s ease;
+        width: 250px;
+    }
+    
+    #sidebar.show {
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+/* Animation for smooth transitions */
+.menu-children {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar styling for sidebar */
+#sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+#sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}

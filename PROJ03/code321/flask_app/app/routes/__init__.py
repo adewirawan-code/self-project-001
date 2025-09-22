@@ -1,6 +1,9 @@
-from app.routes.admin import admin_bp
-from app.routes.application import application_bp
+"""
+Routes package initializer.
+This file imports all the blueprints from the routes module and exposes them
+so they can be easily registered in the application factory.
+"""
+from .admin import admin_bp
+from .application import application_bp
 
 __all__ = ['admin_bp', 'application_bp']
-
-print("✅ Admin routes imported")
